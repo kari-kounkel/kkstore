@@ -1,12 +1,11 @@
 .git
+.vercel
+.private
 .preview
 scripts
 tests
+test
 docs
+supabase
 STATUS.md
 CLAUDE.md
-supabase/keeping-schema.sql
-
-supabase/keeping-release-data.sql
-supabase/keeping-storefront-schema.sql
-supabase/keeping-admin-policies.sql
