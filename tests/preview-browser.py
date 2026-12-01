@@ -10,7 +10,7 @@ try:
   context=browser.new_context(viewport={'width':1440,'height':1000},permissions=['clipboard-read','clipboard-write'])
   page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto('http://localhost:3000/things-worth-keeping');page.wait_for_selector('.product')
-  expect(page.locator('.product')).to_have_count(4)
+  expect(page.locator('.product')).to_have_count(3)
   page.locator('.featured img').wait_for()
   page.wait_for_function("Array.from(document.images).every(i=>i.complete && i.naturalWidth>0)")
   page.screenshot(path=str(root/'.preview/desktop.png'),full_page=True)

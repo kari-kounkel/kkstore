@@ -12,7 +12,7 @@ cards=[]
 for entry in manifest:
  product=next((p for p in data['products'] if p['slug']==entry['slug']),None)
  if not product:continue
- note='Digital display mockup · tablet not included' if product['slug']=='marbleverse-days-still-count' else entry['treatment']
+ note=entry['treatment']
  cards.append('<article class="product"><a class="product-photo" href="'+entry['image_url']+'"><img src="'+entry['image_url']+'" alt="'+html.escape(product['title'])+'" loading="eager" width="1254" height="1254"></a><div class="product-copy"><p class="eyebrow">'+note+'</p><h3>'+html.escape(product['title'])+'</h3><a href="'+entry['image_url']+'" download>Download image</a> · <a href="'+entry['original_image_url']+'">Original artwork</a></div></article>')
 board=intro+'<section class="product-grid">'+''.join(cards)+'</section><p class="empty">'+str(len(missing))+' other catalog listings still need source photos, approved covers, or software screenshots.</p>'
 template=template[:start]+board+template[end:]

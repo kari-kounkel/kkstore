@@ -48,5 +48,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/keeping.js": {
+      "includeFiles": "{index.html,things-worth-keeping.html}"
+    }
+  }
 }

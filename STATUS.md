@@ -33,6 +33,8 @@ Kari's existing store at karikounkel.shop: static HTML on Vercel, Supabase produ
 - Production must wait for Kari's preview approval. Live Supabase was inspected read-only; release SQL tested locally only.
 
 ## Where it stopped
+Release authorized by Kari ("go go go"). Standalone Marbleverse hidden in the live catalog and removed from preview/review assets; Daily Marble retained. Storefront-only additive migration applied. Automatic review rejected live admin/RLS/storage-policy changes; those remain unapplied in `supabase/keeping-admin-policies.sql` pending explicit approval. Storefront deployment in progress.
+
 Working isolated preview, product-image review board, and reviewable implementation complete. Production is unchanged. The feature branch is local to this Cloud checkout, not merged or deployed. `docs/THINGS-WORTH-KEEPING.md` records architecture/history findings, tests, limitations, and release steps.
 
 ## Next steps
