@@ -1,68 +1,58 @@
 # kkstore — STATUS
-_Updated 2026-11-30 (America/Chicago). Prior notes retained in `docs/STATUS-before-things-worth-keeping.md`._
+_Updated 2026-11-30 America/Chicago. Prior history retained in docs/STATUS-before-things-worth-keeping.md and the Phase One handoff._
 
 ## What this is
-Kari's existing store at karikounkel.shop: static HTML on Vercel, Supabase product/category catalog and product-image uploads, Stripe Edge Function checkout, existing admin and iPad POS. Things Worth Keeping extends this same application and catalog.
+Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a curated editorial collection. Static HTML/Vercel, existing Supabase products/categories and product-images bucket, existing Stripe checkout and POS. Preserve the approved Daily Marble look, collections and navigation.
 
 ## Where it lives
-- Existing GitHub repo: `kari-kounkel/kkstore`, production branch `main`.
-- Original Windows checkout: `C:\dev\kkstore`; this isolated Cloud checkout: `/workspace/kkstore`.
-- Feature branch: `codex/things-worth-keeping`.
-- Vercel: `kkstore`, project `prj_fTw74Y91c8hn2iz2vp9583rwaUU8`; domains include `karikounkel.shop`, `www.karikounkel.shop`, `kkstore-kohl.vercel.app`.
-- Supabase: `lheytkgixafdhluuvrbg`; existing products/categories, orders/POS, product-images bucket.
-- GA4: `G-WHKMKCD1SD`.
+- Existing repo: `kari-kounkel/kkstore`; current source/release branch `codex/things-worth-keeping` (production has been deployed from this branch, not main).
+- Cloud checkout `/workspace/kkstore`; original Windows location `C:\dev\kkstore`.
+- Existing Vercel project `kkstore`, `prj_fTw74Y91c8hn2iz2vp9583rwaUU8`; main domain `karikounkel.shop`.
+- Existing Supabase project `lheytkgixafdhluuvrbg`; GA4 `G-WHKMKCD1SD`.
+- Management: https://karikounkel.shop/admin.html ; editorial page: https://karikounkel.shop/things-worth-keeping .
 
 ## Built so far
-- Added “Do It Your Own Dumb Way — Die-Cut Sticker” using Kari’s attached neon artwork; price explicitly confirmed at $4. White-background image preserves the die-cut outline. Existing catalog/checkout and recommendation route reused; no dimensions/material/durability claims. Filters retained at Kari’s direction.
-
-- Product-image follow-up: seven new white-background mockup images cover eight existing listings; Daily Marble original retained (nine listings total). Applied only to preview catalog. Review at `/product-image-review` via preview banner. Original artwork preserved; mockups need visual/format review. Inventory of 53 listings still missing source images in `docs/PRODUCT-IMAGE-INVENTORY.md`.
-
-- Existing store/dealer, original product modals/checkout, admin, CoA pages, and POS preserved.
-- Things Worth Keeping preview at `/things-worth-keeping`: editorial weekly feature, photographs, six editable collections, search/source filters, original products and support for labeled Amazon affiliate recommendations.
-- Same admin extended for recommendations and collection management. Product slugs stay stable after renaming. Fixed existing category-label double toggle and false-success saves. Added proper Supabase Auth/RLS support to replace browser-password-only admin access at release.
-- Same Vercel project gains recommendation HTML routes with server-rendered social metadata, canonical URLs, preview images, sharing links, and unpublished 404.
-- Full Amazon product-link checks for `karikounkel06-20`, required account/image-rights confirmation, prominent exact disclosure, no Amazon scraping or price/availability display.
-- Existing GA4 outbound click event; disabled in isolated preview.
-- Local preview uses a public-data copy, isolated writes/uploads, mock admin, disabled checkout, no live database writes or schema changes.
-- Unit, browser/mobile, analytics payload, syntax, and disposable PostgreSQL publication/RLS tests passed. See handoff for exact checks.
+- Phase One storefront/images live. Daily Marble retained, standalone Marbleverse hidden. Both stickers live at $4, including the die-cut Do It Your Own Dumb Way sticker. Four original-product recommendations; six collections. Authentic source assets/approved mockups retained.
+- Existing deployed POS changes at `b9c034f` preserved; checkout/POS code unchanged by Phase Two.
+- Phase Two exact scoped admin policies explicitly approved by Kari and applied via `things_worth_keeping_scoped_admin_access`.
+- Only designated authenticated admins may read drafts, add/update products/categories and upload/replace product-images. Anonymous upload/update ended. Amazon drafts private. No permanent-delete policy. No order/POS/checkout permission changes.
+- Kari created and confirmed `kari@caresmn.com` through Supabase UI; that specific account received server-managed store_admin metadata. No passwords collected in chat or stored by the assistant.
+- Local PostgreSQL and isolated browser verification passed; production role checks rolled back all canaries. Actual anonymous catalog POST denied 401; anonymous Storage upload denied (statusCode 403). Production policies verified present.
+- Admin-only operational fixes: safe login errors/loading feedback, removal of unsupported Delete action, password recovery in the existing page, reset-token validation/URL cleanup, confirmation, expired-link handling, reset-session logout. No third-party support widget on the credential page.
+- Full 63-row catalog classification and prioritized image report completed. Only My Brain Is Mustard lacks an image among ten live/priced products. Nine active product images already exist. No new images generated in Phase Two. 33 software destinations returned HTTP 200; that does not establish functional/financial readiness.
+- Daily Marble standard and weekly-feature/Amazon operating instructions documented.
 
 ## Decisions (and why)
-- Reuse existing repository, static pages, Vercel project, products/categories, product-images, and GA4. No new catalog/app/paid service.
-- Add curation fields to products and collection fields to categories; use existing featured and sort_order. Curation publication is separate from existing store status.
-- Amazon recommendations stay out of the old dealer/cart. Their own pages identify affiliate source and link directly to Amazon.
-- Account verification combines structural URL checks and Kari's explicit confirmation; it does not claim independent Amazon account ownership verification.
-- Four existing original products demonstrate the preview. No real Amazon endorsements/links invented. Initial recommendations are drafts from existing copy.
-- Production must wait for Kari's preview approval. Live Supabase was inspected read-only; release SQL tested locally only.
+- Approved visual design, existing navigation/collections, commercial catalog, checkout and POS preserved.
+- Main shop is the commercial catalog; editorial publication is intentional and separate. Unpublishing a recommendation need not hide an original product from the main shop.
+- Use the functioning email kari@caresmn.com for login/recovery; kcocares alias was not chosen.
+- Admin scope is SELECT/INSERT/UPDATE only; unpublish replaces permanent deletion. User-editable metadata cannot grant privileges.
+- Do not generate images for planned/retired/unapproved listings. Digital covers/screens must represent the actual product. No Amazon endorsements/links/images invented.
+- Do not run the original full keeping-schema.sql on production; additive schema and the separately approved scoped policies are already applied.
 
 ## Where it stopped
-Storefront released to production on Kari's "go go go" approval. Sticker follow-up is also live: $4 “Do It Your Own Dumb Way — Die-Cut Sticker”, production deployment `dpl_eREcNjXaCZ4K4nz2jiaT7cMTBJVw`, source `5752d23c249c128b8740d1abc18521f01fa9c4ff`. Live: https://karikounkel.shop/things-worth-keeping. Vercel deployment `dpl_8NzQR3rwqoJrssV9UzjdkZw4Er44`, READY, commit `7490e2b1d8ca0209be17a89d8e8d9f886361d205` on `codex/things-worth-keeping`. The previously deployed POS commit `b9c034f` was merged without changing its POS files, preserving the register's current cover/category/book-format work.
+Production admin update READY at `dpl_CQiCa3mXLuf4aVUMtvJCu5cG3m58`, source `ece85081dd7262e571bbb7d04d76b09705d3f29b`. Storefront release and sticker remain live.
 
-Marbleverse standalone product is hidden in the LIVE catalog and excluded from preview, image review, and assets. Daily Marble remains. Eight remaining catalog listings received their reviewed white-background images; four starter recommendations and six collections are live. No Amazon recommendations invented.
-
-Applied only additive storefront columns/constraints/index/categories and approved catalog data. Automatic review rejected admin/RLS/storage permission changes; existing access policies remain unchanged. `supabase/keeping-admin-policies.sql` is the exact pending policy update, needing explicit approval. Production admin login activation is also outstanding. Do NOT reapply the original full `keeping-schema.sql`: its additive schema portion has already been applied separately.
-
-Live Chromium/HTTP smoke checks passed for page/data/images, product social metadata, removed-product 404, public catalog exclusion, mobile nav/layout, and existing POS/admin routes. No preview banner or page JavaScript exceptions. Existing unrelated database security advisories were observed; no changes made to those areas.
+Kari's sign-in returned invalid_credentials (HTTP 400), despite confirmed account, valid API key, password present, correct role and enabled email provider. She requested a reset and added https://karikounkel.shop/admin.html to Supabase's allowed Redirect URLs, preserving existing settings. Recovery code tested and deployed; one requested Auth recovery email returned HTTP 200 for kari@caresmn.com. Awaiting real reset/login and private save/upload confirmation. Do not claim independent production admin verification until that succeeds.
 
 ## Next steps
-1. Obtain explicit approval for `supabase/keeping-admin-policies.sql`: designated admin-only product/category writes and image uploads, no anonymous image edits, unpublished Amazon products private. Then activate Kari's authenticated admin account securely.
-2. Add actual Amazon Associate links and authorized photographs using the admin after activation.
-3. Source remaining product covers/photos/software screenshots. Two additional book-cover assets were discovered in the preserved production POS branch (`pos/covers/`); review before further image work.
+1. Kari opens the newest reset email, sets her new password privately on admin.html, and signs in.
+2. Verify a real private recommendation save and authenticated image upload; then finish remaining independent operational checks. Local mocks/role simulation are not a substitute for her real session.
+3. Obtain approved cover/authentic photo for My Brain Is Mustard, verify stock/fulfillment. Four digital books lack catalog download URLs: verify real buyer delivery before promotion.
+4. Confirm which software/service offers are still active/monetized before screenshots. Confirm Chasing Chickens and Ladybug availability/prices before using existing pos/covers assets.
+5. Add first genuine Amazon recommendations only with Kari's personal copy, verified-account links and authorized images.
 
 ## Pending / frozen items
-- Current: live admin-permission approval and login activation; actual Amazon content; missing original product artwork. Storefront publication is approved and complete.
-- Existing POS notes conflict about schema/deployment status. Earlier notes say schema applied and routes deployed but function blocked by CLI login; other paragraphs say schema/function not applied. Verify before any future POS work. No POS changes in this task.
-- Existing POS: WisePOS E reader/return M2, event tax rates, and real prices for several physical books remain decisions from prior notes; current state unverified.
-- Prior work: final CoA PDF/domain/content; reader chapters and buy link; notification hub domain/order alerts; cross-publishing pipeline; GA4 unification across other projects. All preserved, outside current scope.
-- Other prior notes (FlowSuite interface/structure, missing Frank tax tool, old NDA upload/branding cleanup, I-9 deferral, secure-key inventory, consolidated Twilio number) are preserved in the archived STATUS file and remain unverified, not resolved by this work.
+- Current blocker: real password recovery/login verification; no remaining approval block on the exact applied admin policies.
+- Inventory: 3 active physical non-book goods, 7 active books/workbooks (4 digital editions), 0 other standalone active digital products, 33 software/service links, 1 retired listing, 19 requiring Kari review. No status/price changes made by inventory.
+- Prior unrelated POS reader/tax/price questions, CoA final PDF/reader work, notification hub/GA4 unification, cross-publishing, and older FlowSuite/branding/NDA/I-9/key-inventory issues remain as recorded in archived STATUS. Their current state is unverified; no changes made here.
 
 ## Key files
-- `assets/product-studio/manifest.json`, image files and `docs/PRODUCT-IMAGE-INVENTORY.md`: product image treatments and outstanding sources. `scripts/build-image-review.py` builds the preview-only review board.
-
-- `index.html`, `admin.html`, `vercel.json`: existing storefront/admin/deployment, extended in place.
-- `things-worth-keeping.html`, `keeping.css`, `keeping-page.js`, `keeping-admin.js`: curated experience and admin extensions.
-- `lib/keeping.js`, `lib/keeping-server.js`, `api/keeping.js`: shared validation/rendering and server-rendered Vercel route.
-- `supabase/keeping-schema.sql`: release-only catalog/policy extension, not applied live.
-- `scripts/seed-preview.py`, `scripts/preview-server.js`: isolated development adapters, excluded from production.
-- `tests/`: unit, browser, analytics and disposable SQL security checks.
-- `docs/THINGS-WORTH-KEEPING.md`: complete handoff; `docs/STATUS-before-things-worth-keeping.md`: prior development history.
-- Existing unrelated code: `pos/`, `coa/`, `budget-pro/`, `supabase/functions/`.
+- `admin.html`, `admin-auth.js`, `keeping-admin.js`: existing management/auth flow.
+- `supabase/keeping-admin-policies.sql`: exact approved/applied permissions.
+- `docs/ADMIN-ACCESS-APPROVAL.md`, `docs/PHASE-TWO-ACCEPTANCE.md`: approval/evidence and honest remaining blocker.
+- `docs/PHASE-TWO-CATALOG-PRIORITIES.md`, `docs/phase-two-catalog-inventory.csv`: every catalog row and image work order.
+- `docs/SHOP-PHOTOGRAPHY-STANDARD.md`, `docs/RECOMMENDATION-MANAGEMENT.md`: approved visual standard and weekly/Amazon instructions.
+- `tests/admin-login.py`, `tests/admin-recovery.py`, `tests/phase-two-access.sql`, existing preview/DB tests: verification.
+- `index.html`, `things-worth-keeping.html`, `keeping.css`, `keeping-page.js`, `lib/`, `api/keeping.js`: approved storefront unchanged in Phase Two.
+- `assets/product-studio/`, `assets/keeping/`, `pos/covers/`: existing images/source candidates.

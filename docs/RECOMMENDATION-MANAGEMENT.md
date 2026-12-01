@@ -6,7 +6,7 @@ Main commercial shop: https://karikounkel.shop/
 
 ## Access state
 
-The scoped production policies were explicitly approved and applied during Phase Two. Only an authenticated account with server-managed `app_metadata.store_admin=true` may add/edit the catalog and upload/replace product images. No permanent-delete policy was granted. Kari created and confirmed `kari@caresmn.com`, and that account now has the designated-admin role. A successful real sign-in/save is still being verified; use the password created for this shop account, not the Supabase dashboard account password.
+The scoped production policies were explicitly approved and applied during Phase Two. Only an authenticated account with server-managed `app_metadata.store_admin=true` may add/edit the catalog and upload/replace product images. No permanent-delete policy was granted. Kari created and confirmed `kari@caresmn.com`, and that account now has the designated-admin role. A successful real sign-in/save is still being verified after password recovery; use the password created for this shop account, not the Supabase dashboard account password. The admin page now has “Forgot your store password?” and a secure reset callback.
 
 ## Main shop and editorial collection
 
@@ -34,7 +34,7 @@ To reorder recommendations, edit **Sort Order**; lower numbers appear first. To 
 5. Choose existing collections. Save unpublished while reviewing. Publish only after link, recommendation and image authorization are confirmed.
 6. Check the live destination, source label and exact Amazon disclosure. No Amazon prices or availability are displayed. Its shop button goes directly to Amazon; it does not enter Stripe checkout.
 
-No real Amazon product was added, endorsed, or published as part of Phase Two. No account invitation or email was sent.
+No real Amazon product was added, endorsed, or published as part of Phase Two. No account invitation was sent. At Kari’s request, one password-reset email was requested through Supabase Auth for kari@caresmn.com; the request returned HTTP 200. Recovery returns to this existing admin page, which verifies the reset session and lets Kari set her password privately.
 
 ## Acceptance evidence and limitations
 
