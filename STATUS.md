@@ -35,9 +35,9 @@ Kari's existing store at karikounkel.shop: static HTML on Vercel, Supabase produ
 - Production must wait for Kari's preview approval. Live Supabase was inspected read-only; release SQL tested locally only.
 
 ## Where it stopped
-Storefront released to production on Kari's "go go go" approval. Live: https://karikounkel.shop/things-worth-keeping. Vercel deployment `dpl_8NzQR3rwqoJrssV9UzjdkZw4Er44`, READY, commit `7490e2b1d8ca0209be17a89d8e8d9f886361d205` on `codex/things-worth-keeping`. The previously deployed POS commit `b9c034f` was merged without changing its POS files, preserving the register's current cover/category/book-format work.
+Storefront released to production on Kari's "go go go" approval. Sticker follow-up is also live: $4 “Do It Your Own Dumb Way — Die-Cut Sticker”, production deployment `dpl_eREcNjXaCZ4K4nz2jiaT7cMTBJVw`, source `5752d23c249c128b8740d1abc18521f01fa9c4ff`. Live: https://karikounkel.shop/things-worth-keeping. Vercel deployment `dpl_8NzQR3rwqoJrssV9UzjdkZw4Er44`, READY, commit `7490e2b1d8ca0209be17a89d8e8d9f886361d205` on `codex/things-worth-keeping`. The previously deployed POS commit `b9c034f` was merged without changing its POS files, preserving the register's current cover/category/book-format work.
 
-Marbleverse standalone product is hidden in the LIVE catalog and excluded from preview, image review, and assets. Daily Marble remains. Eight remaining catalog listings received their reviewed white-background images; three starter recommendations and six collections are live. No Amazon recommendations invented.
+Marbleverse standalone product is hidden in the LIVE catalog and excluded from preview, image review, and assets. Daily Marble remains. Eight remaining catalog listings received their reviewed white-background images; four starter recommendations and six collections are live. No Amazon recommendations invented.
 
 Applied only additive storefront columns/constraints/index/categories and approved catalog data. Automatic review rejected admin/RLS/storage permission changes; existing access policies remain unchanged. `supabase/keeping-admin-policies.sql` is the exact pending policy update, needing explicit approval. Production admin login activation is also outstanding. Do NOT reapply the original full `keeping-schema.sql`: its additive schema portion has already been applied separately.
 
