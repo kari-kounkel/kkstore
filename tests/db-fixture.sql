@@ -1,0 +1,21 @@
+-- Only for a disposable local PostgreSQL container. Mirrors catalog columns/policies.
+create role anon; create role authenticated;
+create schema auth;
+create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;
+create function auth.role() returns text language sql stable as $$select auth.jwt()->>'role'$$;
+grant usage on schema auth to anon,authenticated;
+grant execute on all functions in schema auth to anon,authenticated;
+create table public.products(id uuid primary key default gen_random_uuid(),title text not null,slug text unique not null,description text,price numeric,image_url text,product_type text,status text default 'live',stripe_price_id text,stripe_account text default 'KCO',download_url text,categories text[] default '{}',featured boolean default false,sort_order integer default 0,created_at timestamptz default now(),updated_at timestamptz default now(),payment_link text,images jsonb default '[]');
+create table public.categories(id uuid primary key default gen_random_uuid(),name text not null,slug text unique not null,created_at timestamptz default now());
+alter table public.products enable row level security;
+alter table public.categories enable row level security;
+create policy "Public can view live products" on products for select using(status in ('live','coming_soon','preorder'));
+create policy "Public can view categories" on categories for select using(true);
+create schema storage;
+create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text);
+alter table storage.objects enable row level security;
+grant usage on schema storage to anon,authenticated;
+grant select,insert,update,delete on storage.objects to anon,authenticated;
+create policy "product-images public read" on storage.objects for select using(bucket_id='product-images');
+create policy "product-images anon insert" on storage.objects for insert to anon with check(bucket_id='product-images');
+create policy "product-images anon update" on storage.objects for update to anon using(bucket_id='product-images') with check(bucket_id='product-images');

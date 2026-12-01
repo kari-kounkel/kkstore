@@ -576,6 +576,8 @@
     .modal-img { border-radius: 20px 20px 0 0; min-height: 200px; }
     .modal-body { padding: 24px; }
     .nav-link { display: none; }
+    .nav-link.keeping-nav { display: inline-block; font-size: 11px; padding: 8px; }
+    .header-nav { flex-wrap: wrap; justify-content: flex-end; }
     .store-footer { padding: 32px 20px; }
   }
   /* CART */
@@ -641,6 +643,7 @@
   <a href="/" class="site-logo">K <em>Co</em> Store</a>
   <nav class="header-nav">
     <a href="https://karikounkel.com" class="nav-link">← Kari's Site</a>
+    <a href="/things-worth-keeping" class="nav-link keeping-nav">Things Worth Keeping</a>
     <a href="/admin.html" class="nav-link">Admin</a>
     <a href="https://cal.com/kkounkel/quick-clarity" class="nav-cta" target="_blank">Book a Call</a>
     <button class="nav-cart" onclick="openCart()" aria-label="Cart">🛒<span class="cart-badge" id="cart-count">0</span></button>
@@ -923,7 +926,7 @@ async function init() {
       db('products?select=*&order=sort_order,created_at'),
       db('categories?select=*&order=name')
     ]);
-    products = prods || [];
+    products = (prods || []).filter(p => p.product_source !== 'amazon');
     categories = cats || [];
 
     document.getElementById('pill-live').textContent = products.filter(p => p.status === 'live').length;

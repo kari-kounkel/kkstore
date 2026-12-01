@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>K Co Store Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<script src="/lib/keeping.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -478,7 +480,7 @@
 
   .cat-checkbox:hover { border-color: var(--coral); }
   .cat-checkbox.checked { background: var(--coral); color: white; border-color: var(--coral); }
-  .cat-checkbox input { display: none; }
+  .cat-checkbox input { width: 16px; height: 16px; accent-color: var(--coral); }
 
   .form-actions {
     display: flex;
@@ -536,6 +538,22 @@
     .form-grid { grid-template-columns: 1fr; }
     .form-modal { padding: 24px; }
   }
+
+  .keeping-options,.keeping-admin{background:white;border:1px solid var(--border);padding:24px;margin-bottom:26px;border-radius:8px}
+  .keeping-options label{display:block;font-size:15px;margin:12px 0}
+  .keeping-options small{display:block;font-size:13px;color:#525971}
+  .keeping-options .form-field{margin:15px 0}
+  #keeping-fields[hidden]{display:none}
+  .keeping-collection-row{padding:15px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:15px;align-items:center}
+  .keeping-collection-row p{font-size:14px;margin-top:4px}
+  .table-wrap{overflow:auto}
+  .form-modal{border-radius:12px}
+  #collection-dialog{border:0;border-radius:12px;max-width:600px;width:calc(100% - 32px);padding:30px;margin:auto}
+  #collection-dialog::backdrop{background:#17213abb}
+  #collection-dialog label{display:block;margin-top:16px;font-size:15px}
+  #collection-dialog input,#collection-dialog textarea{display:block;width:100%}
+  #collection-dialog input[type=checkbox]{display:inline;width:auto}
+  @media(max-width:650px){.admin-header{position:static;padding:20px;flex-wrap:wrap;gap:15px}.admin-nav{flex-wrap:wrap;gap:8px}.admin-main{padding:20px}.stats-bar{grid-template-columns:1fr 1fr}.section-header{gap:15px;flex-wrap:wrap}.form-modal{padding:24px}.form-grid{grid-template-columns:1fr}.form-field{grid-column:1/-1}.form-actions{flex-wrap:wrap}.login-box{padding:28px}.toast{left:15px;right:15px;bottom:15px;font-size:14px}.keeping-collection-row{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -544,10 +562,11 @@
 <div class="login-screen" id="login-screen">
   <div class="login-box">
     <h1>K Co Store</h1>
-    <p>Admin access only — enter your password</p>
-    <input type="password" class="login-input" id="admin-password" placeholder="••••••••••••" onkeydown="if(event.key==='Enter')checkPassword()">
+    <p>Store admin — sign in with your email and password</p>
+    <input type="email" class="login-input" id="admin-email" autocomplete="username" placeholder="Your admin email">
+    <input type="password" autocomplete="current-password" class="login-input" id="admin-password" placeholder="••••••••••••" onkeydown="if(event.key==='Enter')checkPassword()">
     <button class="btn-login" onclick="checkPassword()">Enter the Store Room</button>
-    <div class="login-error" id="login-error">Wrong password. Try again.</div>
+    <div class="login-error" id="login-error">Sign-in failed. Check your email and password.</div>
   </div>
 </div>
 
@@ -557,6 +576,8 @@
     <div class="admin-title">K Co Store <span>Admin</span></div>
     <nav class="admin-nav">
       <a href="/index.html" target="_blank">View Store ↗</a>
+      <a href="/things-worth-keeping">Things Worth Keeping</a>
+      <button onclick="openRecommendation()">+ Recommendation</button>
       <button onclick="openForm()">+ Add Product</button>
       <button onclick="logout()">Log Out</button>
     </nav>
@@ -587,10 +608,10 @@
     <!-- PRODUCT LIST -->
     <div class="section-header">
       <h2 class="section-title">Products</h2>
-      <button class="btn-primary" onclick="openForm()">+ Add Product</button>
+      <div><button class="btn-secondary" onclick="openRecommendation()">+ Recommendation</button> <button class="btn-primary" onclick="openForm()">+ Add Product</button></div>
     </div>
 
-    <table class="product-table" id="product-table">
+    <div class="table-wrap"><table class="product-table" id="product-table">
       <thead>
         <tr>
           <th>Product</th>
@@ -605,8 +626,14 @@
       <tbody id="product-tbody">
         <tr><td colspan="7" style="text-align:center;padding:40px;font-family:DM Mono,monospace;color:#8A8A8A">Loading products...</td></tr>
       </tbody>
-    </table>
+    </table></div>
 
+    <section class="keeping-admin" aria-labelledby="keeping-admin-title">
+      <h2 id="keeping-admin-title" class="section-title">Things Worth Keeping collections</h2>
+      <p>Rename, describe, reorder, or feature a collection. Products stay in the same catalog. Featured products take priority over a featured collection.</p>
+      <div id="keeping-collections"></div>
+      <button class="btn-secondary" onclick="editCollection()">+ Add Collection</button>
+    </section>
     <!-- EMBED CODES -->
     <div class="embed-section">
       <div class="section-header">
@@ -622,39 +649,56 @@
 
 <!-- PRODUCT FORM -->
 <div class="form-overlay" id="form-overlay">
-  <div class="form-modal">
-    <button class="form-close" onclick="closeForm()">✕</button>
+  <div class="form-modal" role="dialog" aria-modal="true" aria-labelledby="form-title">
+    <button class="form-close" aria-label="Close product editor" onclick="closeForm()">✕</button>
     <h2 id="form-title">Add New Product</h2>
-
-    <div class="form-grid">
       <div class="form-field full">
-        <label class="form-label">Title <span class="required">*</span></label>
+        <label class="form-label" for="f-title">Title <span class="required">*</span></label>
         <input type="text" class="form-input" id="f-title" placeholder="Product name">
       </div>
+<br>
+
+    <div class="keeping-options">
+      <label><input id="f-keeping" type="checkbox" onchange="updateKeepingForm()"> Include in Things Worth Keeping</label>
+      <div id="keeping-fields" hidden>
+        <p>Add a photograph, a few words about why it matters, and a collection. Save unpublished until you’re ready.</p>
+        <div class="form-field"><label for="f-source">Product source</label><select id="f-source" class="form-select" onchange="updateKeepingForm()"><option value="kari">Kari’s original product</option><option value="amazon">Amazon affiliate recommendation</option></select></div>
+        <div class="form-field"><label for="f-recommendation">Your personal recommendation</label><textarea id="f-recommendation" class="form-textarea" placeholder="Why is this worth keeping?"></textarea></div>
+        <div class="form-field"><label for="f-destination">Destination URL</label><input id="f-destination" type="url" class="form-input" placeholder="https://…"><small>Kari’s products can leave this blank to use their existing store page.</small></div>
+        <p id="amazon-guidance" hidden>Paste the full Amazon product link generated by SiteStripe under <strong>karikounkel06-20</strong>. Expand short amzn.to links in your browser first. We check the Amazon host, product path, and Associate tag; the confirmation below records your account verification.</p>
+        <label id="affiliate-check"><input type="checkbox" id="f-affiliate-verified"> I generated this link in my Amazon Associates account (karikounkel06-20).</label>
+        <label><input type="checkbox" id="f-image-authorized"> These are my photographs, or I have permission to use this product content.</label>
+        <small>Do not copy Amazon photographs, descriptions, prices, or reviews. Amazon recommendations display no prices or availability.</small>
+        <label><input type="checkbox" id="f-published"> Publish this recommendation</label>
+      </div>
+    </div>
+    <div class="form-grid">
+
 
       <div class="form-field full">
-        <label class="form-label">Description</label>
+        <label class="form-label" for="f-description">Description</label>
         <textarea class="form-textarea" id="f-description" placeholder="Product description — your voice, your words"></textarea>
       </div>
 
       <div class="form-field">
-        <label class="form-label">Price ($) — leave blank if TBD</label>
+        <label class="form-label" for="f-price">Price ($) — leave blank if TBD</label>
         <input type="number" class="form-input" id="f-price" placeholder="0.00" step="0.01" min="0">
       </div>
 
       <div class="form-field">
-        <label class="form-label">Product Type <span class="required">*</span></label>
+        <label class="form-label" for="f-type">Product Type <span class="required">*</span></label>
         <select class="form-select" id="f-type">
           <option value="digital">Digital Download</option>
           <option value="physical_ship">Physical — Ships from You</option>
           <option value="printful">Printful (Print on Demand)</option>
           <option value="free">Free</option>
           <option value="service">Service / Program</option>
+          <option value="link">External Link</option>
         </select>
       </div>
 
       <div class="form-field">
-        <label class="form-label">Status</label>
+        <label class="form-label" for="f-status">Status</label>
         <select class="form-select" id="f-status">
           <option value="live">Live</option>
           <option value="coming_soon">Coming Soon</option>
@@ -664,7 +708,7 @@
       </div>
 
       <div class="form-field">
-        <label class="form-label">Stripe Account</label>
+        <label class="form-label" for="f-stripe-account">Stripe Account</label>
         <select class="form-select" id="f-stripe-account">
           <option value="KCO">Kari Hoglund Kounkel LLC</option>
           <option value="CARES">CARES Consulting Inc.</option>
@@ -672,12 +716,12 @@
       </div>
 
       <div class="form-field">
-        <label class="form-label">Stripe Payment Link (Stripe → Payment Links → paste the buy.stripe.com URL)</label>
+        <label class="form-label" for="f-stripe-price">Stripe Payment Link (Stripe → Payment Links → paste the buy.stripe.com URL)</label>
         <input type="text" class="form-input" id="f-stripe-price" placeholder="https://buy.stripe.com/...">
       </div>
 
       <div class="form-field">
-        <label class="form-label">Images (first = cover) — upload one or three</label>
+        <label class="form-label" for="f-imgfile">Images (first = cover) — upload one or three</label>
         <input type="file" id="f-imgfile" accept="image/*" multiple onchange="uploadImgs(this.files); this.value='';" style="font-size:13px;">
         <div style="display:flex;gap:6px;margin-top:8px;">
           <input type="text" class="form-input" id="f-imgurl" placeholder="…or paste an image URL" style="flex:1;">
@@ -687,12 +731,12 @@
       </div>
 
       <div class="form-field">
-        <label class="form-label">Download URL (digital products only)</label>
+        <label class="form-label" for="f-download">Download URL (digital products only)</label>
         <input type="text" class="form-input" id="f-download" placeholder="https://...">
       </div>
 
       <div class="form-field">
-        <label class="form-label">Featured?</label>
+        <label class="form-label" for="f-featured">Featured?</label>
         <select class="form-select" id="f-featured">
           <option value="false">No</option>
           <option value="true">Yes — show in featured spots</option>
@@ -700,7 +744,7 @@
       </div>
 
       <div class="form-field">
-        <label class="form-label">Sort Order (lower = first)</label>
+        <label class="form-label" for="f-sort">Sort Order (lower = first)</label>
         <input type="number" class="form-input" id="f-sort" placeholder="0" value="0">
       </div>
 
@@ -724,38 +768,50 @@
   const SUPABASE_URL = 'https://lheytkgixafdhluuvrbg.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxoZXl0a2dpeGFmZGhsdXV2cmJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0NDUxOTksImV4cCI6MjA5MTAyMTE5OX0.ACGgv_cHHLJTP_-Bqj1pwosc6heo8l_4VWoWlHNiV7s';
 
-  // Simple password — change this to something only you know
-  const ADMIN_PASSWORD = 'steadfast2026';
+  // Authorization is enforced by Supabase RLS, using server-managed app_metadata.
+  let adminSession = null;
 
   let allProducts = [];
   let allCategories = [];
   let editingId = null;
 
   // ---- AUTH ----
-  function checkPassword() {
-    const val = document.getElementById('admin-password').value;
-    if (val === ADMIN_PASSWORD) {
-      sessionStorage.setItem('kkadmin', '1');
-      showAdmin();
-    } else {
-      document.getElementById('login-error').style.display = 'block';
-    }
+  async function checkPassword() {
+    const error = document.getElementById('login-error');
+    error.style.display = 'none';
+    try {
+      const res = await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password', {
+        method:'POST', headers:{apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({email:document.getElementById('admin-email').value.trim(),password:document.getElementById('admin-password').value})
+      });
+      const session = await res.json();
+      if (!res.ok || !session.user || session.user.app_metadata?.store_admin !== true) throw new Error('This account does not have store admin access.');
+      adminSession = session;
+      sessionStorage.setItem('kkadmin-session',JSON.stringify(session));
+      document.getElementById('admin-password').value='';
+      await showAdmin();
+    } catch(e) { error.textContent='Unable to sign in. Check your credentials and store admin access.'; error.style.display='block'; }
   }
-
-  function logout() {
-    sessionStorage.removeItem('kkadmin');
+  async function logout() {
+    if (adminSession) await fetch(SUPABASE_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+adminSession.access_token}}).catch(()=>{});
+    adminSession=null; sessionStorage.removeItem('kkadmin-session');
     document.getElementById('admin-screen').classList.remove('visible');
-    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('login-screen').style.display='flex';
   }
-
-  function showAdmin() {
-    document.getElementById('login-screen').style.display = 'none';
+  async function showAdmin() {
+    document.getElementById('login-screen').style.display='none';
     document.getElementById('admin-screen').classList.add('visible');
-    loadData();
+    await loadData();
   }
-
-  // Auto-login if session exists
-  if (sessionStorage.getItem('kkadmin')) showAdmin();
+  async function accessToken() {
+    if (!adminSession) throw new Error('Sign in again to continue.');
+    if (adminSession.expires_at && adminSession.expires_at * 1000 < Date.now()+60000) {
+      const r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:adminSession.refresh_token})});
+      if(!r.ok) throw new Error('Your session expired. Sign in again.');
+      adminSession=await r.json(); sessionStorage.setItem('kkadmin-session',JSON.stringify(adminSession));
+    }
+    return adminSession.access_token;
+  }
 
   // ---- DATA ----
   async function api(method, path, body) {
@@ -763,12 +819,13 @@
       method,
       headers: {
         'apikey': SUPABASE_ANON_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + await accessToken(),
         'Content-Type': 'application/json',
         'Prefer': method === 'POST' ? 'return=representation' : 'return=minimal'
       },
       body: body ? JSON.stringify(body) : undefined
     });
+    if (!res.ok) throw new Error('Could not save or load ('+res.status+'). Check your connection and admin access.');
     if (method === 'GET' || (method === 'POST' && res.ok)) return res.json().catch(() => null);
     return res.ok;
   }
@@ -786,6 +843,7 @@
     renderTable();
     renderCategoryCheckboxes();
     renderEmbedCodes();
+    renderKeepingCollections();
   }
 
   function renderStats() {
@@ -804,15 +862,15 @@
 
     tbody.innerHTML = allProducts.map(p => `
       <tr>
-        <td><div class="table-title">${p.title}</div></td>
+        <td><div class="table-title">${Keeping.escape(p.title)}</div></td>
         <td style="font-family:DM Mono,monospace;font-size:13px">${p.price ? '$' + Number(p.price).toFixed(2) : p.product_type === 'free' ? 'FREE' : '—'}</td>
-        <td style="font-family:DM Mono,monospace;font-size:12px;color:var(--muted)">${p.product_type}</td>
-        <td><div class="table-categories">${(p.categories || []).map(c => '<span class="table-cat-tag">' + c + '</span>').join('')}</div></td>
+        <td style="font-family:DM Mono,monospace;font-size:12px;color:var(--muted)">${Keeping.escape(p.product_type)}</td>
+        <td><div class="table-categories">${(p.categories || []).map(c => '<span class="table-cat-tag">' + Keeping.escape(c) + '</span>').join('')}</div></td>
         <td><span class="status-badge status-${p.status}">${p.status.replace('_', ' ')}</span></td>
-        <td style="font-family:DM Mono,monospace;font-size:12px">${p.stripe_account || '—'}</td>
+        <td style="font-family:DM Mono,monospace;font-size:12px">${Keeping.escape(p.stripe_account || '—')}</td>
         <td><div class="table-actions">
           <button class="btn-edit" onclick="editProduct('${p.id}')">Edit</button>
-          <button class="btn-danger" onclick="deleteProduct('${p.id}', '${p.title.replace(/'/g, "\\'")}')">Delete</button>
+          <button class="btn-danger" onclick="deleteProduct('${p.id}', 'this product')">Delete</button>
         </div></td>
       </tr>
     `).join('');
@@ -821,15 +879,14 @@
   function renderCategoryCheckboxes(selected = []) {
     const container = document.getElementById('category-checkboxes');
     container.innerHTML = allCategories.map(cat => `
-      <label class="cat-checkbox ${selected.includes(cat.slug) ? 'checked' : ''}" data-slug="${cat.slug}" onclick="toggleCat(this)">
-        <input type="checkbox" ${selected.includes(cat.slug) ? 'checked' : ''}>${cat.name}
+      <label class="cat-checkbox ${selected.includes(cat.slug) ? 'checked' : ''}" data-slug="${Keeping.escape(cat.slug)}">
+        <input type="checkbox" onchange="toggleCat(this.closest('.cat-checkbox'))" ${selected.includes(cat.slug) ? 'checked' : ''}>${Keeping.escape(cat.name)}
       </label>
     `).join('');
   }
 
   function toggleCat(el) {
-    el.classList.toggle('checked');
-    el.querySelector('input').checked = el.classList.contains('checked');
+    el.classList.toggle('checked', el.querySelector('input').checked);
   }
 
   function getSelectedCategories() {
@@ -841,18 +898,27 @@
     const base = window.location.origin;
     container.innerHTML = allCategories.map(cat => `
       <div style="margin-bottom:24px">
-        <div style="font-family:DM Mono,monospace;font-size:12px;color:var(--navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em">${cat.name} Widget</div>
-        <div class="embed-box">&lt;script src="${base}/widget.js" data-category="${cat.slug}" data-store="${SUPABASE_URL}"&gt;&lt;/script&gt;</div>
-        <button onclick="navigator.clipboard.writeText('&lt;script src=\\'${base}/widget.js\\' data-category=\\'${cat.slug}\\' data-store=\\'${SUPABASE_URL}\\'&gt;&lt;/script&gt;').then(()=>showToast('Copied!','success'))" style="margin-top:8px;background:none;border:1px solid var(--border);padding:6px 12px;font-family:DM Mono,monospace;font-size:11px;cursor:pointer;border-radius:2px;color:var(--navy)">Copy</button>
+        <div style="font-family:DM Mono,monospace;font-size:12px;color:var(--navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em">${Keeping.escape(cat.name)} Widget</div>
+        <div class="embed-box">&lt;script src="${base}/widget.js" data-category="${Keeping.escape(cat.slug)}" data-store="${SUPABASE_URL}"&gt;&lt;/script&gt;</div>
+        <button onclick="navigator.clipboard.writeText('&lt;script src=\\'${base}/widget.js\\' data-category=\\'${Keeping.escape(cat.slug)}\\' data-store=\\'${SUPABASE_URL}\\'&gt;&lt;/script&gt;').then(()=>showToast('Copied!','success'))" style="margin-top:8px;background:none;border:1px solid var(--border);padding:6px 12px;font-family:DM Mono,monospace;font-size:11px;cursor:pointer;border-radius:2px;color:var(--navy)">Copy</button>
       </div>
     `).join('');
   }
 
   // ---- FORM ----
   function openForm(product) {
+    window.keepingReturnFocus=document.activeElement;
     editingId = product ? product.id : null;
     document.getElementById('form-title').textContent = product ? 'Edit Product' : 'Add New Product';
 
+    document.getElementById('f-keeping').checked=!!product?.things_worth_keeping;
+    document.getElementById('f-source').value=product?.product_source || 'kari';
+    document.getElementById('f-recommendation').value=product?.recommendation || '';
+    document.getElementById('f-destination').value=product?.destination_url || '';
+    document.getElementById('f-affiliate-verified').checked=!!product?.affiliate_verified;
+    document.getElementById('f-image-authorized').checked=!!product?.image_authorized;
+    document.getElementById('f-published').checked=!!product?.twk_published;
+    window.keepingOriginalSlug=product?.slug || '';
     document.getElementById('f-title').value = product ? product.title : '';
     document.getElementById('f-description').value = product ? product.description || '' : '';
     document.getElementById('f-price').value = product ? product.price || '' : '';
@@ -868,14 +934,17 @@
 
     renderCategoryCheckboxes(product ? product.categories || [] : []);
 
+    updateKeepingForm();
     document.getElementById('form-overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
+    document.getElementById('f-title').focus();
   }
 
   function closeForm() {
     document.getElementById('form-overlay').classList.remove('open');
     document.body.style.overflow = '';
     editingId = null;
+    window.keepingReturnFocus?.focus();
   }
 
   function editProduct(id) {
@@ -885,9 +954,8 @@
 
   async function deleteProduct(id, title) {
     if (!confirm('Delete "' + title + '"? This cannot be undone.')) return;
-    const ok = await api('DELETE', 'products?id=eq.' + id);
-    showToast('Product deleted.', 'error');
-    loadData();
+    try { await api('DELETE','products?id=eq.'+id); showToast('Product deleted.','success'); await loadData(); }
+    catch(e) { showToast(e.message,'error'); }
   }
 
   function slugify(str) {
@@ -900,14 +968,14 @@
     if (!w) return;
     w.innerHTML = imgList.map(function(u,i){
       return '<div style="position:relative;width:64px;height:64px;border-radius:8px;overflow:hidden;border:2px solid '+(i===0?'#16a34a':'#ddd')+';">'+
-        '<img src="'+u+'" style="width:100%;height:100%;object-fit:cover;">'+
+        '<img src="'+Keeping.escape(Keeping.image({image_url:u}))+'" style="width:100%;height:100%;object-fit:cover;">'+
         '<button type="button" onclick="rmImg('+i+')" style="position:absolute;top:2px;right:2px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:11px;line-height:1;padding:0;">&times;</button>'+
         (i===0?'<span style="position:absolute;bottom:0;left:0;right:0;background:#16a34a;color:#fff;font-size:9px;text-align:center;line-height:1.4;">cover</span>':'')+
       '</div>';
     }).join('');
   }
-  function rmImg(i){ imgList.splice(i,1); renderImgs(); }
-  function addImgUrl(){ const el=document.getElementById('f-imgurl'); const u=el.value.trim(); if(u){ imgList.push(u); el.value=''; renderImgs(); } }
+  function rmImg(i){ imgList.splice(i,1); document.getElementById('f-image-authorized').checked=false; renderImgs(); }
+  function addImgUrl(){ const el=document.getElementById('f-imgurl'); const u=el.value.trim(); if(u){ if(!Keeping.image({image_url:u})){showToast('Use an HTTPS image URL.','error');return;} imgList.push(u); document.getElementById('f-image-authorized').checked=false; el.value=''; renderImgs(); } }
   async function uploadImgs(files){
     for (const file of files){
       if(!file.type || file.type.indexOf('image/')!==0) continue;
@@ -917,10 +985,10 @@
       try{
         const res=await fetch(SUPABASE_URL+'/storage/v1/object/product-images/'+path,{
           method:'POST',
-          headers:{ 'apikey':SUPABASE_ANON_KEY, 'Authorization':'Bearer '+SUPABASE_ANON_KEY, 'x-upsert':'true', 'Content-Type':file.type },
+          headers:{ 'apikey':SUPABASE_ANON_KEY, 'Authorization':'Bearer '+await accessToken(), 'x-upsert':'true', 'Content-Type':file.type },
           body:file
         });
-        if(res.ok){ imgList.push(SUPABASE_URL+'/storage/v1/object/public/product-images/'+path); renderImgs(); }
+        if(res.ok){ document.getElementById('f-image-authorized').checked=false; imgList.push(SUPABASE_URL+'/storage/v1/object/public/product-images/'+path); renderImgs(); }
         else { showToast('Upload failed ('+res.status+')','error'); }
       }catch(e){ showToast('Upload error','error'); }
     }
@@ -935,7 +1003,14 @@
     const priceVal = document.getElementById('f-price').value;
     const data = {
       title,
-      slug: slugify(title),
+      things_worth_keeping: document.getElementById('f-keeping').checked,
+      product_source: document.getElementById('f-source').value,
+      recommendation: document.getElementById('f-recommendation').value.trim(),
+      destination_url: document.getElementById('f-destination').value.trim() || null,
+      affiliate_verified: document.getElementById('f-affiliate-verified').checked,
+      image_authorized: document.getElementById('f-image-authorized').checked,
+      twk_published: document.getElementById('f-published').checked,
+      slug: window.keepingOriginalSlug || slugify(title),
       description: document.getElementById('f-description').value.trim(),
       price: priceVal ? parseFloat(priceVal) : null,
       product_type: document.getElementById('f-type').value,
@@ -951,17 +1026,22 @@
       updated_at: new Date().toISOString()
     };
 
-    if (editingId) {
-      await api('PATCH', 'products?id=eq.' + editingId, data);
-      showToast('Product updated! ✦', 'success');
-    } else {
-      await api('POST', 'products', data);
-      showToast('Product added! ✦', 'success');
+    if (data.product_source === 'amazon') {
+      data.product_type='link'; data.price=null; data.payment_link=null; data.download_url=data.affiliate_verified && Keeping.amazonLink(data.destination_url) ? data.destination_url : null;
     }
-
-    closeForm();
-    loadData();
+    if (data.destination_url && !Keeping.safeUrl(data.destination_url)) { showToast('Use a full HTTPS destination URL.','error'); return; }
+    const issue=Keeping.publishError(data);
+    if (issue) { showToast(issue,'error'); return; }
+    if(data.twk_published && !categories.some(slug=>allCategories.some(c=>c.slug===slug && c.keeping_collection))) { showToast('Choose at least one Things Worth Keeping collection.','error'); return; }
+    const save=document.querySelector('[onclick="saveProduct()"]'); save.disabled=true;
+    try {
+      if(editingId) await api('PATCH','products?id=eq.'+editingId,data);
+      else await api('POST','products',data);
+      showToast('Product saved.','success'); closeForm(); await loadData();
+    } catch(e) { showToast(e.message,'error'); }
+    finally { save.disabled=false; }
   }
+
 
   // ---- TOAST ----
   function showToast(msg, type = '') {
@@ -977,5 +1057,6 @@
   });
 </script>
 <script src="https://chat.karikounkel.com/widget.js" defer></script>
+<script src="/keeping-admin.js"></script>
 </body>
 </html>

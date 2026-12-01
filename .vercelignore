@@ -1,0 +1,8 @@
+.git
+.preview
+scripts
+tests
+docs
+STATUS.md
+CLAUDE.md
+supabase/keeping-schema.sql

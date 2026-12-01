@@ -1,15 +1,51 @@
 {
   "rewrites": [
-    { "source": "/pos", "destination": "/pos/index.html" },
-    { "source": "/pos/admin", "destination": "/pos/admin.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/things-worth-keeping",
+      "destination": "/api/keeping?page=1"
+    },
+    {
+      "source": "/things-worth-keeping/:slug",
+      "destination": "/api/keeping?page=1&slug=:slug"
+    },
+    {
+      "source": "/pos",
+      "destination": "/pos/index.html"
+    },
+    {
+      "source": "/pos/admin",
+      "destination": "/pos/admin.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/pos:path*",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Cache-Control", "value": "no-store" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
       ]
     }
   ]
