@@ -50,7 +50,7 @@ document.getElementById('collection-form').onsubmit=async e=>{
 };
 // Initialize only after all form state and helper functions are available.
 try { adminSession=JSON.parse(sessionStorage.getItem('kkadmin-session')); } catch { adminSession=null; }
-if (adminSession) showAdmin().catch(e=>showToast(e.message,'error'));
+if (!window.keepingRecoveryActive && adminSession) showAdmin().catch(e=>showToast(e.message,'error'));
 
 // Keep keyboard focus within the product editor while it is open.
 document.getElementById('form-overlay').addEventListener('keydown',e=>{

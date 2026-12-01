@@ -566,6 +566,17 @@
     <input type="email" class="login-input" id="admin-email" autocomplete="username" placeholder="Your admin email">
     <input type="password" autocomplete="current-password" class="login-input" id="admin-password" placeholder="••••••••••••" onkeydown="if(event.key==='Enter')checkPassword()">
     <button class="btn-login" onclick="checkPassword()">Enter the Store Room</button>
+    <button type="button" id="request-password-reset" class="text-link" style="margin-top:16px;background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font-size:14px">Forgot your store password?</button>
+    <p id="reset-request-status" role="status" style="margin:12px 0 0;font-size:14px;letter-spacing:0"></p>
+    <form id="password-recovery-form" hidden>
+      <h2 style="font-size:22px;margin:20px 0">Set your store password</h2>
+      <label for="recovery-password" style="display:block;font-size:14px">New password (at least 12 characters)</label>
+      <input id="recovery-password" type="password" class="login-input" autocomplete="new-password" minlength="12" required style="margin-top:10px">
+      <label for="recovery-confirm" style="display:block;font-size:14px">Confirm new password</label>
+      <input id="recovery-confirm" type="password" class="login-input" autocomplete="new-password" minlength="12" required style="margin-top:10px">
+      <button type="submit" class="btn-login" id="save-recovery-password">Save new password</button>
+      <p id="recovery-status" role="status" style="margin:12px 0 0;font-size:14px;letter-spacing:0"></p>
+    </form>
     <div class="login-error" id="login-error">Sign-in failed. Check your email and password.</div>
   </div>
 </div>
@@ -778,19 +789,31 @@
   // ---- AUTH ----
   async function checkPassword() {
     const error = document.getElementById('login-error');
+    const button = document.querySelector('.btn-login');
+    const email = document.getElementById('admin-email').value.trim();
+    const password = document.getElementById('admin-password').value;
     error.style.display = 'none';
+    if (!email || !password) { error.textContent='Enter your store admin email and password.'; error.style.display='block'; return; }
+    button.disabled=true; button.textContent='Signing in…';
     try {
       const res = await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password', {
         method:'POST', headers:{apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'},
-        body:JSON.stringify({email:document.getElementById('admin-email').value.trim(),password:document.getElementById('admin-password').value})
+        body:JSON.stringify({email,password})
       });
       const session = await res.json();
-      if (!res.ok || !session.user || session.user.app_metadata?.store_admin !== true) throw new Error('This account does not have store admin access.');
+      if (!res.ok) {
+        if(session.error_code==='invalid_credentials') throw new Error('Email or password is incorrect. Use the password created for this store account, not your Supabase dashboard login.');
+        if(session.error_code==='email_not_confirmed') throw new Error('Confirm this account’s email before signing in.');
+        if(res.status===429) throw new Error('Too many sign-in attempts. Wait a little before trying again.');
+        throw new Error('The sign-in service could not complete this request. Please try again.');
+      }
+      if (!session.user || session.user.app_metadata?.store_admin !== true) throw new Error('This account is not enabled as a store administrator. Sign out and use your designated admin email.');
       adminSession = session;
       sessionStorage.setItem('kkadmin-session',JSON.stringify(session));
       document.getElementById('admin-password').value='';
       await showAdmin();
-    } catch(e) { error.textContent='Unable to sign in. Check your credentials and store admin access.'; error.style.display='block'; }
+    } catch(e) { error.textContent=e instanceof TypeError ? 'Cannot reach the sign-in service. Check your connection and try again.' : e.message; error.style.display='block'; }
+    finally { button.disabled=false; button.textContent='Enter the Store Room'; }
   }
   async function logout() {
     if (adminSession) await fetch(SUPABASE_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+adminSession.access_token}}).catch(()=>{});
@@ -870,7 +893,6 @@
         <td style="font-family:DM Mono,monospace;font-size:12px">${Keeping.escape(p.stripe_account || '—')}</td>
         <td><div class="table-actions">
           <button class="btn-edit" onclick="editProduct('${p.id}')">Edit</button>
-          <button class="btn-danger" onclick="deleteProduct('${p.id}', 'this product')">Delete</button>
         </div></td>
       </tr>
     `).join('');
@@ -950,12 +972,6 @@
   function editProduct(id) {
     const p = allProducts.find(p => p.id === id);
     if (p) openForm(p);
-  }
-
-  async function deleteProduct(id, title) {
-    if (!confirm('Delete "' + title + '"? This cannot be undone.')) return;
-    try { await api('DELETE','products?id=eq.'+id); showToast('Product deleted.','success'); await loadData(); }
-    catch(e) { showToast(e.message,'error'); }
   }
 
   function slugify(str) {
@@ -1056,7 +1072,7 @@
     if (e.target === this) closeForm();
   });
 </script>
-<script src="https://chat.karikounkel.com/widget.js" defer></script>
+<script src="/admin-auth.js"></script>
 <script src="/keeping-admin.js"></script>
 </body>
 </html>
