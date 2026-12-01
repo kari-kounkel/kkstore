@@ -1,5 +1,5 @@
 # kkstore — STATUS
-_Updated 2026-11-30 America/Chicago. Prior history retained in docs/STATUS-before-things-worth-keeping.md and the Phase One handoff._
+_Updated 2026-12-01 America/Chicago. Prior history retained in docs/STATUS-before-things-worth-keeping.md and the Phase One handoff._
 
 ## What this is
 Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a curated editorial collection. Static HTML/Vercel, existing Supabase products/categories and product-images bucket, existing Stripe checkout and POS. Preserve the approved Daily Marble look, collections and navigation.
@@ -12,6 +12,8 @@ Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a
 - Management: https://karikounkel.shop/admin.html ; editorial page: https://karikounkel.shop/things-worth-keeping .
 
 ## Built so far
+- Added six requested Amazon BOOK DRAFTS (C. S. Lewis’s Screwtape Letters; original Hunger Games trilogy and two prequels). All are private, unverified, unpriced, with no invented endorsement/images/links. Existing Screwtape Revisited untouched. Georgia series identity and recent-purchase product names/links still needed; see docs/AMAZON-RECOMMENDATION-QUEUE.md.
+
 - Phase One storefront/images live. Daily Marble retained, standalone Marbleverse hidden. Both stickers live at $4, including the die-cut Do It Your Own Dumb Way sticker. Four original-product recommendations; six collections. Authentic source assets/approved mockups retained.
 - Existing deployed POS changes at `b9c034f` preserved; checkout/POS code unchanged by Phase Two.
 - Phase Two exact scoped admin policies explicitly approved by Kari and applied via `things_worth_keeping_scoped_admin_access`.
@@ -48,6 +50,8 @@ Kari's sign-in returned invalid_credentials (HTTP 400), despite confirmed accoun
 - Prior unrelated POS reader/tax/price questions, CoA final PDF/reader work, notification hub/GA4 unification, cross-publishing, and older FlowSuite/branding/NDA/I-9/key-inventory issues remain as recorded in archived STATUS. Their current state is unverified; no changes made here.
 
 ## Key files
+- `docs/AMAZON-RECOMMENDATION-QUEUE.md`, `supabase/add-requested-book-drafts.sql`: requested private book drafts, rating reference and purchase-source limitations.
+
 - `admin.html`, `admin-auth.js`, `keeping-admin.js`: existing management/auth flow.
 - `supabase/keeping-admin-policies.sql`: exact approved/applied permissions.
 - `docs/ADMIN-ACCESS-APPROVAL.md`, `docs/PHASE-TWO-ACCEPTANCE.md`: approval/evidence and honest remaining blocker.
