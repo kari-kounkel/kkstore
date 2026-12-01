@@ -1,3 +1,5 @@
+> RELEASE UPDATE: Storefront and reviewed images are LIVE on karikounkel.shop, approved by Kari. Marbleverse is hidden. Existing POS production changes preserved. Additive storefront schema and catalog data applied; admin/RLS/storage permissions were rejected by automatic review and remain unapplied. Apply only `supabase/keeping-admin-policies.sql` after explicit approval; do not reapply the original full schema. Remaining notes below describe the original preview handoff.
+
 # Things Worth Keeping — preview handoff
 
 Built November 30, 2026 (America/Chicago) in the existing `kari-kounkel/kkstore` repository on `codex/things-worth-keeping`.

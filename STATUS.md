@@ -33,17 +33,21 @@ Kari's existing store at karikounkel.shop: static HTML on Vercel, Supabase produ
 - Production must wait for Kari's preview approval. Live Supabase was inspected read-only; release SQL tested locally only.
 
 ## Where it stopped
-Release authorized by Kari ("go go go"). Standalone Marbleverse hidden in the live catalog and removed from preview/review assets; Daily Marble retained. Storefront-only additive migration applied. Automatic review rejected live admin/RLS/storage-policy changes; those remain unapplied in `supabase/keeping-admin-policies.sql` pending explicit approval. Storefront deployment in progress.
+Storefront released to production on Kari's "go go go" approval. Live: https://karikounkel.shop/things-worth-keeping. Vercel deployment `dpl_8NzQR3rwqoJrssV9UzjdkZw4Er44`, READY, commit `7490e2b1d8ca0209be17a89d8e8d9f886361d205` on `codex/things-worth-keeping`. The previously deployed POS commit `b9c034f` was merged without changing its POS files, preserving the register's current cover/category/book-format work.
 
-Working isolated preview, product-image review board, and reviewable implementation complete. Production is unchanged. The feature branch is local to this Cloud checkout, not merged or deployed. `docs/THINGS-WORTH-KEEPING.md` records architecture/history findings, tests, limitations, and release steps.
+Marbleverse standalone product is hidden in the LIVE catalog and excluded from preview, image review, and assets. Daily Marble remains. Eight remaining catalog listings received their reviewed white-background images; three starter recommendations and six collections are live. No Amazon recommendations invented.
+
+Applied only additive storefront columns/constraints/index/categories and approved catalog data. Automatic review rejected admin/RLS/storage permission changes; existing access policies remain unchanged. `supabase/keeping-admin-policies.sql` is the exact pending policy update, needing explicit approval. Production admin login activation is also outstanding. Do NOT reapply the original full `keeping-schema.sql`: its additive schema portion has already been applied separately.
+
+Live Chromium/HTTP smoke checks passed for page/data/images, product social metadata, removed-product 404, public catalog exclusion, mobile nav/layout, and existing POS/admin routes. No preview banner or page JavaScript exceptions. Existing unrelated database security advisories were observed; no changes made to those areas.
 
 ## Next steps
-1. Kari reviews the shopping page and same-admin workflow in the Cloud preview.
-2. Approve starter curation/featured item and proposed product mockups; supply actual Amazon SiteStripe links and authorized photographs. Provide original covers/photos or software screen captures for the 53 catalog listings currently missing images.
-3. After approval, activate Kari's Supabase Auth admin account, apply the release SQL once, and deploy through the existing Vercel project. Curate approved catalog rows using admin. Public social previews/real GA4 delivery require a release smoke test.
+1. Obtain explicit approval for `supabase/keeping-admin-policies.sql`: designated admin-only product/category writes and image uploads, no anonymous image edits, unpublished Amazon products private. Then activate Kari's authenticated admin account securely.
+2. Add actual Amazon Associate links and authorized photographs using the admin after activation.
+3. Source remaining product covers/photos/software screenshots. Two additional book-cover assets were discovered in the preserved production POS branch (`pos/covers/`); review before further image work.
 
 ## Pending / frozen items
-- Current: preview approval, verified Amazon content, approved personal wording/images, production admin activation; no Auth users existed at inspection.
+- Current: live admin-permission approval and login activation; actual Amazon content; missing original product artwork. Storefront publication is approved and complete.
 - Existing POS notes conflict about schema/deployment status. Earlier notes say schema applied and routes deployed but function blocked by CLI login; other paragraphs say schema/function not applied. Verify before any future POS work. No POS changes in this task.
 - Existing POS: WisePOS E reader/return M2, event tax rates, and real prices for several physical books remain decisions from prior notes; current state unverified.
 - Prior work: final CoA PDF/domain/content; reader chapters and buy link; notification hub domain/order alerts; cross-publishing pipeline; GA4 unification across other projects. All preserved, outside current scope.

@@ -1,3 +1,5 @@
+> RELEASE UPDATE: Marbleverse removed; eight remaining listings now use the approved images on the live store. The retired Marbleverse image is retained only in Git history. Daily Marble original remains.
+
 # Product image inventory
 
 White studio presentation requested November 30, 2026. Generated assets are draft mockups and are applied only to the isolated preview, not the live catalog.
