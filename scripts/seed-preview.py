@@ -1,5 +1,5 @@
 """Read public catalog once; extend copies only. Never writes to Supabase."""
-import json,re,urllib.request,uuid
+import json,re,urllib.request,uuid,subprocess,sys
 from pathlib import Path
 root=Path(__file__).resolve().parent.parent
 html=(root/'index.html').read_text()
@@ -17,6 +17,14 @@ for p in products:
  p.update(things_worth_keeping=False,twk_published=False,recommendation='',product_source='kari',destination_url=None,affiliate_verified=False,image_authorized=False)
  if p['slug'] in picks:
   p.update(image_url='/assets/keeping/'+p['slug']+'.png',images=[],things_worth_keeping=True,twk_published=True,recommendation=p['description'].split(' First 13 orders')[0],image_authorized=True,categories=p['categories']+picks[p['slug']],featured=p['slug']=='the-daily-marble')
+# Apply image treatments to copies only; admin remains the sole catalog manager.
+image_manifest=json.loads((root/'assets/product-studio/manifest.json').read_text())
+for entry in image_manifest:
+ for product in products:
+  if product['slug']==entry['slug']:
+   product.update(image_url=entry['image_url'],images=[])
 (root/'.preview').mkdir(exist_ok=True)
 (root/'.preview/catalog.json').write_text(json.dumps(dict(products=products,categories=categories),indent=2))
 print(f'Copied {len(products)} public products; four original products curated in the isolated preview only.')
+
+subprocess.run([sys.executable,str(root/'scripts/build-image-review.py')],check=True)

@@ -6,7 +6,7 @@ const K=require('../lib/keeping'),{renderPage}=require('../lib/keeping-server');
 const root=path.resolve(__dirname,'..'),datafile=path.join(root,'.preview/catalog.json');
 const read=()=>JSON.parse(fs.readFileSync(datafile,'utf8'));
 const save=data=>fs.writeFileSync(datafile,JSON.stringify(data,null,2));
-const banner='<div class="preview-banner">Preview only · isolated catalog · no live checkout · sample curation uses existing product copy. <a href="/admin.html">Try the store room</a></div>';
+const banner='<div class="preview-banner">Preview only · isolated catalog · no live checkout · sample curation uses existing product copy. <a href="/admin.html">Try the store room</a> · <a href="/product-image-review">Review product images</a></div>';
 const session={access_token:'isolated-preview-admin',refresh_token:'preview',user:{app_metadata:{store_admin:true}}};
 function preview(html) {
  return html.replace('<head>','<head><meta name="robots" content="noindex,nofollow"><script>window.KEEPING_PREVIEW=true;sessionStorage.setItem("kkadmin-session",'+JSON.stringify(JSON.stringify(session))+');</script>').replace('<body>','<body>'+banner).replaceAll('https://lheytkgixafdhluuvrbg.supabase.co','/preview-supabase').replace("const SUPABASE_URL = '/preview-supabase'", "const SUPABASE_URL = location.origin + '/preview-supabase'").replace(/<script[^>]*src="https:\/\/(?:www.googletagmanager.com|chat.karikounkel.com)[^>]*><\/script>/g,'').replace("gtag('config', 'G-WHKMKCD1SD');",'');
@@ -15,6 +15,7 @@ function send(res,status,body,type='application/json') {res.writeHead(status,{'C
 const server=http.createServer(async(req,res)=>{
  try {
   const u=new URL(req.url,'http://localhost');
+  if(u.pathname==='/product-image-review') return send(res,200,preview(fs.readFileSync(path.join(root,'.preview/product-image-review.html'),'utf8')),'text/html; charset=utf-8');
   if(u.pathname==='/api/keeping') {const data=read(); return send(res,200,{products:data.products.filter(K.published),categories:data.categories.filter(c=>c.keeping_collection)});}
   if(u.pathname.startsWith('/preview-supabase/')) {
    if(u.pathname.includes('/functions/')) return send(res,403,{error:'Live checkout is disabled in the preview.'});

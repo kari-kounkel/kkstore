@@ -13,6 +13,8 @@ Kari's existing store at karikounkel.shop: static HTML on Vercel, Supabase produ
 - GA4: `G-WHKMKCD1SD`.
 
 ## Built so far
+- Product-image follow-up: seven new white-background mockup images cover eight existing listings; Daily Marble original retained (nine listings total). Applied only to preview catalog. Review at `/product-image-review` via preview banner. Original artwork preserved; mockups need visual/format review. Inventory of 53 listings still missing source images in `docs/PRODUCT-IMAGE-INVENTORY.md`.
+
 - Existing store/dealer, original product modals/checkout, admin, CoA pages, and POS preserved.
 - Things Worth Keeping preview at `/things-worth-keeping`: editorial weekly feature, photographs, six editable collections, search/source filters, original products and support for labeled Amazon affiliate recommendations.
 - Same admin extended for recommendations and collection management. Product slugs stay stable after renaming. Fixed existing category-label double toggle and false-success saves. Added proper Supabase Auth/RLS support to replace browser-password-only admin access at release.
@@ -31,11 +33,11 @@ Kari's existing store at karikounkel.shop: static HTML on Vercel, Supabase produ
 - Production must wait for Kari's preview approval. Live Supabase was inspected read-only; release SQL tested locally only.
 
 ## Where it stopped
-Working isolated preview and reviewable implementation complete. Production is unchanged. The feature branch is local to this Cloud checkout, not merged or deployed. `docs/THINGS-WORTH-KEEPING.md` records architecture/history findings, tests, limitations, and release steps.
+Working isolated preview, product-image review board, and reviewable implementation complete. Production is unchanged. The feature branch is local to this Cloud checkout, not merged or deployed. `docs/THINGS-WORTH-KEEPING.md` records architecture/history findings, tests, limitations, and release steps.
 
 ## Next steps
 1. Kari reviews the shopping page and same-admin workflow in the Cloud preview.
-2. Approve starter curation/featured item; supply actual Amazon SiteStripe links and authorized photographs.
+2. Approve starter curation/featured item and proposed product mockups; supply actual Amazon SiteStripe links and authorized photographs. Provide original covers/photos or software screen captures for the 53 catalog listings currently missing images.
 3. After approval, activate Kari's Supabase Auth admin account, apply the release SQL once, and deploy through the existing Vercel project. Curate approved catalog rows using admin. Public social previews/real GA4 delivery require a release smoke test.
 
 ## Pending / frozen items
@@ -46,6 +48,8 @@ Working isolated preview and reviewable implementation complete. Production is u
 - Other prior notes (FlowSuite interface/structure, missing Frank tax tool, old NDA upload/branding cleanup, I-9 deferral, secure-key inventory, consolidated Twilio number) are preserved in the archived STATUS file and remain unverified, not resolved by this work.
 
 ## Key files
+- `assets/product-studio/manifest.json`, image files and `docs/PRODUCT-IMAGE-INVENTORY.md`: product image treatments and outstanding sources. `scripts/build-image-review.py` builds the preview-only review board.
+
 - `index.html`, `admin.html`, `vercel.json`: existing storefront/admin/deployment, extended in place.
 - `things-worth-keeping.html`, `keeping.css`, `keeping-page.js`, `keeping-admin.js`: curated experience and admin extensions.
 - `lib/keeping.js`, `lib/keeping-server.js`, `api/keeping.js`: shared validation/rendering and server-rendered Vercel route.

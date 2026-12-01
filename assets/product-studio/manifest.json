@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "40-days-for-all-life",
+    "image_url": "/assets/product-studio/40-days-for-all-life.png",
+    "original_image_url": "/assets/keeping/40-days-for-all-life.png",
+    "treatment": "AI-generated draft mockup using existing artwork",
+    "review_required": true
+  },
+  {
+    "slug": "crash-course-catastrophic-event",
+    "image_url": "/assets/product-studio/crash-course-catastrophic-event.png",
+    "original_image_url": "/assets/product-studio/originals/crash-course-catastrophic-event.jpg",
+    "treatment": "AI-generated draft mockup using existing artwork",
+    "review_required": true
+  },
+  {
+    "slug": "culture-under-construction",
+    "image_url": "/assets/product-studio/culture-under-construction.png",
+    "original_image_url": "/assets/product-studio/originals/culture-under-construction.png",
+    "treatment": "AI-generated draft mockup using existing artwork",
+    "review_required": true
+  },
+  {
+    "slug": "marbleverse-days-still-count",
+    "image_url": "/assets/product-studio/marbleverse-days-still-count.png",
+    "original_image_url": "/assets/keeping/marbleverse-days-still-count.png",
+    "treatment": "AI-generated draft mockup using existing artwork",
+    "review_required": true
+  },
+  {
+    "slug": "credit-comeback-kit-digital",
+    "image_url": "/assets/product-studio/credit-comeback-kit.png",
+    "original_image_url": "/assets/product-studio/originals/credit-comeback-kit-digital.png",
+    "treatment": "AI-generated draft mockup using existing artwork",
+    "review_required": true
+  },
+  {
+    "slug": "credit-comeback-kit-physical",
+    "image_url": "/assets/product-studio/credit-comeback-kit.png",
+    "original_image_url": "/assets/product-studio/originals/credit-comeback-kit-digital.png",
+    "treatment": "AI-generated draft mockup using existing artwork",
+    "review_required": true
+  },
+  {
+    "slug": "the-daily-marble",
+    "image_url": "/assets/keeping/the-daily-marble.png",
+    "original_image_url": "/assets/keeping/the-daily-marble.png",
+    "treatment": "existing photograph",
+    "review_required": false
+  },
+  {
+    "slug": "gentle-slap-sticker",
+    "image_url": "/assets/product-studio/gentle-slap-sticker.png",
+    "original_image_url": "/assets/keeping/gentle-slap-sticker.png",
+    "treatment": "AI-generated draft mockup using existing artwork",
+    "review_required": true
+  },
+  {
+    "slug": "the-court-of-accounts",
+    "image_url": "/assets/product-studio/the-court-of-accounts.png",
+    "original_image_url": "/coa/cover.png",
+    "treatment": "AI-generated draft mockup using existing artwork",
+    "review_required": true
+  }
+]
