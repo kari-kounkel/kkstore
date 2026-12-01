@@ -13,6 +13,8 @@ Kari's existing store at karikounkel.shop: static HTML on Vercel, Supabase produ
 - GA4: `G-WHKMKCD1SD`.
 
 ## Built so far
+- Added “Do It Your Own Dumb Way — Die-Cut Sticker” using Kari’s attached neon artwork; price explicitly confirmed at $4. White-background image preserves the die-cut outline. Existing catalog/checkout and recommendation route reused; no dimensions/material/durability claims. Filters retained at Kari’s direction.
+
 - Product-image follow-up: seven new white-background mockup images cover eight existing listings; Daily Marble original retained (nine listings total). Applied only to preview catalog. Review at `/product-image-review` via preview banner. Original artwork preserved; mockups need visual/format review. Inventory of 53 listings still missing source images in `docs/PRODUCT-IMAGE-INVENTORY.md`.
 
 - Existing store/dealer, original product modals/checkout, admin, CoA pages, and POS preserved.

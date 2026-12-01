@@ -13,7 +13,8 @@ for entry in manifest:
  product=next((p for p in data['products'] if p['slug']==entry['slug']),None)
  if not product:continue
  note=entry['treatment']
- cards.append('<article class="product"><a class="product-photo" href="'+entry['image_url']+'"><img src="'+entry['image_url']+'" alt="'+html.escape(product['title'])+'" loading="eager" width="1254" height="1254"></a><div class="product-copy"><p class="eyebrow">'+note+'</p><h3>'+html.escape(product['title'])+'</h3><a href="'+entry['image_url']+'" download>Download image</a> · <a href="'+entry['original_image_url']+'">Original artwork</a></div></article>')
+ original_link=(' · <a href="'+entry['original_image_url']+'">Original artwork</a>') if entry['original_image_url'] else ' · Source: Kari’s attached artwork'
+ cards.append('<article class="product"><a class="product-photo" href="'+entry['image_url']+'"><img src="'+entry['image_url']+'" alt="'+html.escape(product['title'])+'" loading="eager" width="1254" height="1254"></a><div class="product-copy"><p class="eyebrow">'+note+'</p><h3>'+html.escape(product['title'])+'</h3><a href="'+entry['image_url']+'" download>Download image</a>'+original_link+'</div></article>')
 board=intro+'<section class="product-grid">'+''.join(cards)+'</section><p class="empty">'+str(len(missing))+' other catalog listings still need source photos, approved covers, or software screenshots.</p>'
 template=template[:start]+board+template[end:]
 template=template.replace('<script src="/keeping-page.js" defer></script>','').replace('<title>Things Worth Keeping | Kari Kounkel</title>','<title>Product Image Review | Kari Kounkel</title>')

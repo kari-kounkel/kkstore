@@ -54,5 +54,12 @@
     "original_image_url": "/coa/cover.png",
     "treatment": "AI-generated draft mockup using existing artwork",
     "review_required": true
+  },
+  {
+    "slug": "do-it-your-own-dumb-way-sticker",
+    "image_url": "/assets/product-studio/do-it-your-own-dumb-way-sticker.png",
+    "original_image_url": null,
+    "treatment": "Die-cut mockup from Kari\u2019s supplied artwork",
+    "review_required": false
   }
 ]
