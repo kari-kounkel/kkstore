@@ -33,17 +33,17 @@ Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a
 ## Where it stopped
 Production admin update READY at `dpl_CQiCa3mXLuf4aVUMtvJCu5cG3m58`, source `ece85081dd7262e571bbb7d04d76b09705d3f29b`. Storefront release and sticker remain live.
 
-Kari's sign-in returned invalid_credentials (HTTP 400), despite confirmed account, valid API key, password present, correct role and enabled email provider. She requested a reset and added https://karikounkel.shop/admin.html to Supabase's allowed Redirect URLs, preserving existing settings. Recovery code tested and deployed; one requested Auth recovery email returned HTTP 200 for kari@caresmn.com. Awaiting real reset/login and private save/upload confirmation. Do not claim independent production admin verification until that succeeds.
+Kari's sign-in returned invalid_credentials (HTTP 400), despite confirmed account, valid API key, password present, correct role and enabled email provider. She requested a reset and added https://karikounkel.shop/admin.html to Supabase's allowed Redirect URLs, preserving existing settings. Recovery code tested and deployed; one requested Auth recovery email returned HTTP 200 for kari@caresmn.com. Kari subsequently confirmed she is logged in; production auth records verify successful sign-in at 2026-12-01 05:31:46 UTC (2026-11-30 23:31:46 America/Chicago), with store_admin=true. Login is verified. Real private save/upload remains to be confirmed; do not claim all independent management actions have been exercised yet.
 
 ## Next steps
-1. Kari opens the newest reset email, sets her new password privately on admin.html, and signs in.
+1. Sign-in is complete and verified. Kari only needs the K Co Store Admin tab now; setup/preview tabs can be closed.
 2. Verify a real private recommendation save and authenticated image upload; then finish remaining independent operational checks. Local mocks/role simulation are not a substitute for her real session.
 3. Obtain approved cover/authentic photo for My Brain Is Mustard, verify stock/fulfillment. Four digital books lack catalog download URLs: verify real buyer delivery before promotion.
 4. Confirm which software/service offers are still active/monetized before screenshots. Confirm Chasing Chickens and Ladybug availability/prices before using existing pos/covers assets.
 5. Add first genuine Amazon recommendations only with Kari's personal copy, verified-account links and authorized images.
 
 ## Pending / frozen items
-- Current blocker: real password recovery/login verification; no remaining approval block on the exact applied admin policies.
+- No remaining approval or login blocker. Real independent save/upload verification is still outstanding; other management actions passed isolated workflow and production role checks.
 - Inventory: 3 active physical non-book goods, 7 active books/workbooks (4 digital editions), 0 other standalone active digital products, 33 software/service links, 1 retired listing, 19 requiring Kari review. No status/price changes made by inventory.
 - Prior unrelated POS reader/tax/price questions, CoA final PDF/reader work, notification hub/GA4 unification, cross-publishing, and older FlowSuite/branding/NDA/I-9/key-inventory issues remain as recorded in archived STATUS. Their current state is unverified; no changes made here.
 

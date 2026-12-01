@@ -1,3 +1,5 @@
+> LOGIN VERIFIED: Kari confirmed she is logged in. Production Auth records show a successful sign-in for kari@caresmn.com at 2026-12-01 05:31:46 UTC with store_admin=true. The prior credential/reset blocker is resolved. Real independent save/upload verification is still outstanding; do not conflate login with the full management acceptance matrix below.
+
 # Phase Two acceptance record
 
 ## Production permissions
