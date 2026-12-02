@@ -424,6 +424,7 @@
   }
 
   .form-field.full { grid-column: 1 / -1; }
+  .form-field[hidden] { display: none !important; }
 
   .form-label {
     font-family: 'DM Mono', monospace;
@@ -765,6 +766,7 @@
       </div>
     </div>
 
+    <p id="product-save-error" role="alert" style="color:var(--danger);font-size:15px;line-height:1.5;margin-top:22px" hidden></p>
     <div class="form-actions">
       <button class="btn-secondary" onclick="closeForm()">Cancel</button>
       <button class="btn-primary" onclick="saveProduct()">Save Product</button>
@@ -848,7 +850,14 @@
       },
       body: body ? JSON.stringify(body) : undefined
     });
-    if (!res.ok) throw new Error('Could not save or load ('+res.status+'). Check your connection and admin access.');
+    if (!res.ok) {
+      const error = await res.json().catch(()=>({}));
+      let message = error.message || 'The store could not complete this request.';
+      if(error.code==='23514' && message.includes('keeping_publication_check')) message='This recommendation did not pass the publication checks. Confirm Live status, your note, image permission, a collection, and the full verified affiliate link. To keep working privately, uncheck Publish this recommendation and save.';
+      else if(error.code==='23505') message='Another product already uses this product URL. Edit the existing product instead.';
+      else if(res.status===401 || res.status===403) message='Your admin session could not authorize this change. Sign in again, then retry.';
+      throw new Error(message+' (HTTP '+res.status+')');
+    }
     if (method === 'GET' || (method === 'POST' && res.ok)) return res.json().catch(() => null);
     return res.ok;
   }
@@ -929,6 +938,7 @@
 
   // ---- FORM ----
   function openForm(product) {
+    document.getElementById('product-save-error').hidden=true;
     window.keepingReturnFocus=document.activeElement;
     editingId = product ? product.id : null;
     document.getElementById('form-title').textContent = product ? 'Edit Product' : 'Add New Product';
@@ -1010,11 +1020,13 @@
     }
   }
   async function saveProduct() {
+    const errorBox=document.getElementById('product-save-error'); errorBox.hidden=true;
+    const fail=message=>{errorBox.textContent=message;errorBox.hidden=false;errorBox.scrollIntoView({block:'nearest'});showToast(message,'error');};
     const title = document.getElementById('f-title').value.trim();
-    if (!title) { showToast('Title is required!', 'error'); return; }
+    if (!title) { fail('Title is required.'); return; }
 
     const categories = getSelectedCategories();
-    if (!categories.length) { showToast('Select at least one category!', 'error'); return; }
+    if (!categories.length) { fail('Select at least one category.'); return; }
 
     const priceVal = document.getElementById('f-price').value;
     const data = {
@@ -1025,7 +1037,7 @@
       destination_url: document.getElementById('f-destination').value.trim() || null,
       affiliate_verified: document.getElementById('f-affiliate-verified').checked,
       image_authorized: document.getElementById('f-image-authorized').checked,
-      twk_published: document.getElementById('f-published').checked,
+      twk_published: document.getElementById('f-keeping').checked && document.getElementById('f-published').checked,
       slug: window.keepingOriginalSlug || slugify(title),
       description: document.getElementById('f-description').value.trim(),
       price: priceVal ? parseFloat(priceVal) : null,
@@ -1045,16 +1057,17 @@
     if (data.product_source === 'amazon') {
       data.product_type='link'; data.price=null; data.payment_link=null; data.download_url=data.affiliate_verified && Keeping.amazonLink(data.destination_url) ? data.destination_url : null;
     }
-    if (data.destination_url && !Keeping.safeUrl(data.destination_url)) { showToast('Use a full HTTPS destination URL.','error'); return; }
+    if (data.destination_url && !Keeping.safeUrl(data.destination_url)) { fail('Use a full HTTPS destination URL.'); return; }
+    if(data.destination_url) data.destination_url=Keeping.safeUrl(data.destination_url);
     const issue=Keeping.publishError(data);
-    if (issue) { showToast(issue,'error'); return; }
-    if(data.twk_published && !categories.some(slug=>allCategories.some(c=>c.slug===slug && c.keeping_collection))) { showToast('Choose at least one Things Worth Keeping collection.','error'); return; }
+    if (issue) { fail(issue); return; }
+    if(data.twk_published && !categories.some(slug=>allCategories.some(c=>c.slug===slug && c.keeping_collection))) { fail('Choose at least one Things Worth Keeping collection.'); return; }
     const save=document.querySelector('[onclick="saveProduct()"]'); save.disabled=true;
     try {
       if(editingId) await api('PATCH','products?id=eq.'+editingId,data);
       else await api('POST','products',data);
       showToast('Product saved.','success'); closeForm(); await loadData();
-    } catch(e) { showToast(e.message,'error'); }
+    } catch(e) { fail(e.message); }
     finally { save.disabled=false; }
   }
 

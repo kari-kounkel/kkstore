@@ -20,3 +20,11 @@ test('Kari original products reuse the existing store destination; unsafe destin
  assert.equal(K.safeUrl('javascript:alert(1)'), '');assert.equal(K.safeUrl('https://user:password@example.com'), '');
  assert.equal(K.destination({...p,affiliate_verified:false}),'');
 });
+
+test('Amazon search tracking parameters do not count as affiliate tags',()=>{
+ const url='https://www.amazon.com/Screwtape-Letters-C-S-Lewis/dp/0060652934?dib_tag=se&ascsubtag=example&tag=karikounkel06-20&ref_=as_li_ss_tl';
+ assert.equal(K.amazonLink(url),true);
+ assert.equal(K.amazonLink(url+'&tag=wrong-20'),false);
+ assert.equal(K.amazonLink(url.replace('tag=karikounkel06-20','tag=wrong-20')),false);
+ assert.match(K.publishError({...p,things_worth_keeping:false}),/Include this product/);
+});

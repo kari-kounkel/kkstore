@@ -74,9 +74,9 @@ try:
   page.goto('http://localhost:3000/admin.html');page.wait_for_selector('.keeping-collection-row');page.set_viewport_size({'width':390,'height':844});page.get_by_role('button',name='+ Recommendation',exact=True).first.click();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(root/'.preview/admin-mobile.png'),full_page=True)
   page.get_by_role('button',name='Cancel',exact=True).first.click()
   # Simulated failed save must keep the editor open and report failure.
-  page.get_by_role('button',name='+ Recommendation',exact=True).first.click();page.locator('#f-title').fill('TEST Failure');page.locator('.cat-checkbox[data-slug="sacred-spaces"]').click()
+  page.get_by_role('button',name='+ Recommendation',exact=True).first.click();expect(page.locator('#f-stripe-price')).not_to_be_visible();page.locator('#f-title').fill('TEST Failure');page.locator('.cat-checkbox[data-slug="sacred-spaces"]').click()
   page.route('**/preview-supabase/rest/v1/products',lambda route:route.fulfill(status=500,content_type='application/json',body='{}'))
-  page.get_by_role('button',name='Save Product',exact=True).click();expect(page.locator('#toast')).to_contain_text('Could not save');expect(page.locator('#form-overlay')).to_have_class('form-overlay open')
+  page.get_by_role('button',name='Save Product',exact=True).click();expect(page.locator('#toast')).to_contain_text('HTTP 500');expect(page.locator('#product-save-error')).to_contain_text('HTTP 500');expect(page.locator('#form-overlay')).to_have_class('form-overlay open')
   assert not errors,errors
   results.append('Mobile admin and failed-save recovery passed; no JavaScript exceptions')
   browser.close()

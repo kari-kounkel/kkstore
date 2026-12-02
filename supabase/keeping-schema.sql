@@ -25,7 +25,7 @@ alter table public.products add constraint keeping_publication_check check (
       and destination_url ~ '^https://(www\.)?amazon\.com/([^/?#]+/)?(dp|gp/product)/[A-Za-z0-9]{10}(/[^?#]*)?\?'
       and destination_url ~ '[?&]tag=karikounkel06-20(&|#|$)'
       and destination_url !~ '[?&]tag=[^&#]*[?&]tag='
-      and (length(destination_url)-length(replace(destination_url,'tag=','')))/4=1
+      and regexp_count(split_part(destination_url,'#',1),'[?&]tag=')=1
     ))
   ), false)
 );

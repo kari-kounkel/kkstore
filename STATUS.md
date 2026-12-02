@@ -12,6 +12,7 @@ Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a
 - Management: https://karikounkel.shop/admin.html ; editorial page: https://karikounkel.shop/things-worth-keeping .
 
 ## Built so far
+- Fixed Amazon recommendation publication rejection: database counted `dib_tag` as a second affiliate tag. Applied `fix_amazon_affiliate_query_tag_count`, retaining all other gates. Transactional validation accepted the Screwtape URL shape and rejected duplicate tags/unauthorized images; no catalog test rows retained. Admin now hides checkout fields for Amazon entries and keeps actionable save errors visible. Real Kari retry remains to be confirmed.
 - Added six requested Amazon BOOK DRAFTS (C. S. Lewis’s Screwtape Letters; original Hunger Games trilogy and two prequels). All are private, unverified, unpriced, with no invented endorsement/images/links. Existing Screwtape Revisited untouched. Georgia series identity and recent-purchase product names/links still needed; see docs/AMAZON-RECOMMENDATION-QUEUE.md.
 
 - Phase One storefront/images live. Daily Marble retained, standalone Marbleverse hidden. Both stickers live at $4, including the die-cut Do It Your Own Dumb Way sticker. Four original-product recommendations; six collections. Authentic source assets/approved mockups retained.
