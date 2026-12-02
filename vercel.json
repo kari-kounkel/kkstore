@@ -14,7 +14,7 @@
     },
     {
       "source": "/chicken-deals",
-      "destination": "/index.html"
+      "destination": "/chicken-deals.html"
     },
     {
       "source": "/products/:slug",
@@ -38,7 +38,7 @@
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/chicken-deals.html"
     }
   ],
   "headers": [
@@ -71,7 +71,7 @@
   ],
   "functions": {
     "api/keeping.js": {
-      "includeFiles": "{index.html,things-worth-keeping.html}"
+      "includeFiles": "{chicken-deals.html,things-worth-keeping.html}"
     }
   }
 }

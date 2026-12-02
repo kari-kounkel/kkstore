@@ -55,8 +55,8 @@ const server=http.createServer(async(req,res)=>{
   }
   let file=path.resolve(root,'.'+decodeURIComponent(u.pathname));
   if(file!==root && !file.startsWith(root+path.sep))return send(res,403,{});
-  if(u.pathname==='/chicken-deals')file=path.join(root,'index.html');
-  if(!path.extname(u.pathname)&&!fs.existsSync(file))file=path.join(root,'index.html');
+  if(u.pathname==='/chicken-deals')file=path.join(root,'chicken-deals.html');
+  if(!path.extname(u.pathname)&&!fs.existsSync(file))file=path.join(root,'chicken-deals.html');
   if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
   if(!fs.existsSync(file))return send(res,404,{});
   const ext=path.extname(file);const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
