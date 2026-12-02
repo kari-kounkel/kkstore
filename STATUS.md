@@ -38,6 +38,8 @@ Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a
 - Do not run the original full keeping-schema.sql on production; additive schema and the separately approved scoped policies are already applied.
 
 ## Where it stopped
+Book-image recovery: three genuinely different Mustard paperback cover layouts visually compared and shown to Kari. Awaiting her match to the physical paperback before making the image. Private inspection thumbnails are in .private/cover-recovery (ignored); do not deploy these as original-quality assets. Current Canva tools lack original export and CLI is not installed.
+
 Kari explicitly instructed immediate publication. Unified storefront release 27eedb0 is live on the existing Vercel project (deployment dpl_8X2DARV35Xu1thbZ93zVm12Lfvp1). Live browser checks confirmed the unified default (45 products), two-way dealer toggle and /shop, /store, /things-worth-keeping aliases. The old physical index took precedence over the first rewrite-only deployment; corrected by moving the existing dealer page intact to chicken-deals.html and serving the unified design as index.html. Existing purchase permalinks still resolve to the dealer/checkout page. Mobile/desktop, two-way navigation, catalog gates, sharing and admin regression checks passed.
 
 Production admin update READY at `dpl_CQiCa3mXLuf4aVUMtvJCu5cG3m58`, source `ece85081dd7262e571bbb7d04d76b09705d3f29b`. Storefront release and sticker remain live.

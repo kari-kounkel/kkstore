@@ -47,3 +47,10 @@ Canva discovery and design reading succeeded. No Canva designs, catalog records 
 
 ## Run log
 Searched book/title keywords in the connected Canva account; results can include semantically unrelated designs and continuation pages. Read metadata/text for three Mustard versions, Chasing Chickens and Ladybug Cover; requested the paperback cover thumbnail. Discovered existing covers and possible matches, recorded candidate IDs, and confirmed PAPERBACK with Kari. No generated images, edits, paid AI runs, publication or file moves performed.
+
+## Visual comparison checkpoint
+Canva thumbnails for DAG1Qab-JaQ, DAGyoa5TKBo and DAG0haLbyBQ were retrieved for private inspection. They show three materially different layouts:
+1. Full paperback wrap: cream background, black title beside the jar; character crosses the spine.
+2. Portrait front: yellow title, large jar, white background.
+3. Portrait front: brown title, cream background, smaller jar and subtitle underneath.
+Kari was shown all three and asked which matches the actual paperback. That answer is required before producing or publishing the replacement image; paperback format alone does not resolve the artwork version. Thumbnails remain private inspection files, not production assets. Canva CLI is not installed; no installation or new authentication was performed. The connected tools still expose no original-quality export operation. No design or catalog data was modified.
