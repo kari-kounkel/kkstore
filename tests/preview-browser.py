@@ -10,8 +10,9 @@ try:
   context=browser.new_context(viewport={'width':1440,'height':1000},permissions=['clipboard-read','clipboard-write'])
   page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto('http://localhost:3000/things-worth-keeping');page.wait_for_selector('.product')
-  expect(page.locator('.product')).to_have_count(4)
+  expect(page.locator('.product')).to_have_count(sum(p['status']=='live' and p.get('product_source')!='amazon' for p in json.loads(backup)['products']))
   page.locator('.featured img').wait_for()
+  page.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')")
   page.wait_for_function("Array.from(document.images).every(i=>i.complete && i.naturalWidth>0)")
   page.screenshot(path=str(root/'.preview/desktop.png'),full_page=True)
   assert page.locator('.disclosure').inner_text().count('As an Amazon Associate I earn from qualifying purchases.')==1
@@ -32,7 +33,7 @@ try:
     page.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')")
     page.wait_for_function("Array.from(document.images).every(i=>i.complete && i.naturalWidth>0)")
     page.screenshot(path=str(root/'.preview/mobile.png'),full_page=True)
-   page.goto('http://localhost:3000/');expect(page.locator('.keeping-nav')).to_be_visible()
+   page.goto('http://localhost:3000/');expect(page.locator('.store-toggle')).to_be_visible()
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),f'Store overflow at {width}'
   results.append('No horizontal overflow at 320, 390, 768, 1440px; existing store navigation visible at all sizes')
   page.goto('http://localhost:3000/admin.html');page.wait_for_selector('#admin-screen.visible');page.wait_for_selector('.keeping-collection-row')

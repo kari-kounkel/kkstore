@@ -28,3 +28,17 @@ test('Amazon search tracking parameters do not count as affiliate tags',()=>{
  assert.equal(K.amazonLink(url.replace('tag=karikounkel06-20','tag=wrong-20')),false);
  assert.match(K.publishError({...p,things_worth_keeping:false}),/Include this product/);
 });
+test('unified storefront includes live originals but never hidden originals or unpublished Amazon links',()=>{
+ const original={...p,product_source:'kari',things_worth_keeping:false,twk_published:false,recommendation:'',description:'Original product copy'};
+ assert.equal(K.storefrontVisible(original),true);
+ assert.equal(K.storefrontProduct({...original,recommendation:'Private editorial draft'}).recommendation,'');
+ assert.equal(K.storefrontVisible({...original,status:'hidden'}),false);
+ assert.equal(K.storefrontVisible({...p,twk_published:false}),false);
+ assert.equal(K.storefrontVisible(p),true);
+ assert.equal(K.productPath(original),'/products/a-keeper');
+ const page=renderPage({products:[original],categories:[]},original.slug,'https://karikounkel.shop',true);
+ assert.equal(page.status,200);assert.match(page.html,/Original product copy/);
+ assert.match(page.html,/href="https:\/\/karikounkel.shop\/products\/a-keeper"/);
+ assert.equal(renderPage({products:[{...original,status:'hidden'}]},original.slug,'https://karikounkel.shop',true).status,404);
+ assert.match(K.card({...original,images:[],image_url:null}),/product-placeholder/);
+});

@@ -2,6 +2,8 @@
 _Updated 2026-12-01 America/Chicago. Prior history retained in docs/STATUS-before-things-worth-keeping.md and the Phase One handoff._
 
 ## What this is
+Preview change requested: one main storefront using the approved Things Worth Keeping design, with a two-way Chicken Dealing toggle. Work is isolated on `codex/unified-storefront`; production approval is still required for this layout change.
+
 Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a curated editorial collection. Static HTML/Vercel, existing Supabase products/categories and product-images bucket, existing Stripe checkout and POS. Preserve the approved Daily Marble look, collections and navigation.
 
 ## Where it lives
@@ -12,6 +14,7 @@ Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a
 - Management: https://karikounkel.shop/admin.html ; editorial page: https://karikounkel.shop/things-worth-keeping .
 
 ## Built so far
+- Unified storefront preview: root, /shop, /store and legacy collection landing use the approved design. Shows existing live originals alongside validated published Amazon recommendations. Unpublished editorial notes/links stay out of the unified API. New original-product details reuse the same design and route purchases to existing transactional pages. Chicken-dealing view and cart preserved at /chicken-deals, with accessible return toggle inside its full-screen panel. No database, admin, Stripe or POS changes. Existing author-site .com routes have not been changed.
 - Fixed Amazon recommendation publication rejection: database counted `dib_tag` as a second affiliate tag. Applied `fix_amazon_affiliate_query_tag_count`, retaining all other gates. Transactional validation accepted the Screwtape URL shape and rejected duplicate tags/unauthorized images; no catalog test rows retained. Admin now hides checkout fields for Amazon entries and keeps actionable save errors visible. Real Kari retry remains to be confirmed.
 - Added six requested Amazon BOOK DRAFTS (C. S. Lewis’s Screwtape Letters; original Hunger Games trilogy and two prequels). All are private, unverified, unpriced, with no invented endorsement/images/links. Existing Screwtape Revisited untouched. Georgia series identity and recent-purchase product names/links still needed; see docs/AMAZON-RECOMMENDATION-QUEUE.md.
 
@@ -34,11 +37,14 @@ Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a
 - Do not run the original full keeping-schema.sql on production; additive schema and the separately approved scoped policies are already applied.
 
 ## Where it stopped
+Unified-storefront preview is running on the existing Cloud port 3000. Review before production deployment; current production remains the affiliate-save-fix release 489c69b. Mobile/desktop, two-way navigation, catalog gates, sharing and admin regression checks passed.
+
 Production admin update READY at `dpl_CQiCa3mXLuf4aVUMtvJCu5cG3m58`, source `ece85081dd7262e571bbb7d04d76b09705d3f29b`. Storefront release and sticker remain live.
 
 Kari's sign-in returned invalid_credentials (HTTP 400), despite confirmed account, valid API key, password present, correct role and enabled email provider. She requested a reset and added https://karikounkel.shop/admin.html to Supabase's allowed Redirect URLs, preserving existing settings. Recovery code tested and deployed; one requested Auth recovery email returned HTTP 200 for kari@caresmn.com. Kari subsequently confirmed she is logged in; production auth records verify successful sign-in at 2026-12-01 05:31:46 UTC (2026-11-30 23:31:46 America/Chicago), with store_admin=true. Login is verified. Real private save/upload remains to be confirmed; do not claim all independent management actions have been exercised yet.
 
 ## Next steps
+0. Kari reviews the unified-storefront preview. Only deploy this design/routing change after her approval. Preserve existing author website and all POS/checkout routes.
 1. Sign-in is complete and verified. Kari only needs the K Co Store Admin tab now; setup/preview tabs can be closed.
 2. Verify a real private recommendation save and authenticated image upload; then finish remaining independent operational checks. Local mocks/role simulation are not a substitute for her real session.
 3. Obtain approved cover/authentic photo for My Brain Is Mustard, verify stock/fulfillment. Four digital books lack catalog download URLs: verify real buyer delivery before promotion.

@@ -1,8 +1,28 @@
 {
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/api/keeping?page=1&whole=1"
+    },
+    {
+      "source": "/shop",
+      "destination": "/api/keeping?page=1&whole=1"
+    },
+    {
+      "source": "/store",
+      "destination": "/api/keeping?page=1&whole=1"
+    },
+    {
+      "source": "/chicken-deals",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/products/:slug",
+      "destination": "/api/keeping?page=1&whole=1&slug=:slug"
+    },
+    {
       "source": "/things-worth-keeping",
-      "destination": "/api/keeping?page=1"
+      "destination": "/api/keeping?page=1&whole=1"
     },
     {
       "source": "/things-worth-keeping/:slug",

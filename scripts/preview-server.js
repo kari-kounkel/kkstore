@@ -16,7 +16,7 @@ const server=http.createServer(async(req,res)=>{
  try {
   const u=new URL(req.url,'http://localhost');
   if(u.pathname==='/product-image-review') return send(res,200,preview(fs.readFileSync(path.join(root,'.preview/product-image-review.html'),'utf8')),'text/html; charset=utf-8');
-  if(u.pathname==='/api/keeping') {const data=read(); return send(res,200,{products:data.products.filter(K.published),categories:data.categories.filter(c=>c.keeping_collection)});}
+  if(u.pathname==='/api/keeping') {const data=read(); return send(res,200,{products:data.products.filter(u.searchParams.get('whole')==='1'?K.storefrontVisible:K.published).map(p=>u.searchParams.get('whole')==='1'?K.storefrontProduct(p):p),categories:data.categories.filter(c=>c.keeping_collection)});}
   if(u.pathname.startsWith('/preview-supabase/')) {
    if(u.pathname.includes('/functions/')) return send(res,403,{error:'Live checkout is disabled in the preview.'});
    if(u.pathname.includes('/auth/')) return send(res,200,session);
@@ -48,12 +48,14 @@ const server=http.createServer(async(req,res)=>{
    else return send(res,405,{});
    save(data);return send(res,200,req.method==='POST'?[value]:{});
   }
+  if(u.pathname.startsWith('/products/')) {const slug=decodeURIComponent(u.pathname.split('/')[2]||'');const page=renderPage(read(),slug,'http://localhost:3000',true);return send(res,page.status,preview(page.html),'text/html; charset=utf-8');}
+  if(['/', '/shop', '/store'].includes(u.pathname)) { const page=renderPage(read(),'','http://localhost:3000',true);return send(res,page.status,preview(page.html),'text/html; charset=utf-8'); }
   if(/^\/things-worth-keeping(?:\/[^/]+)?\/?$/.test(u.pathname)) {
-   const slug=decodeURIComponent(u.pathname.replace(/\/$/,'').split('/')[2]||'');const page=renderPage(read(),slug,'http://localhost:3000');return send(res,page.status,preview(page.html),'text/html; charset=utf-8');
+   const slug=decodeURIComponent(u.pathname.replace(/\/$/,'').split('/')[2]||'');const page=renderPage(read(),slug,'http://localhost:3000',!slug);return send(res,page.status,preview(page.html),'text/html; charset=utf-8');
   }
   let file=path.resolve(root,'.'+decodeURIComponent(u.pathname));
   if(file!==root && !file.startsWith(root+path.sep))return send(res,403,{});
-  if(u.pathname==='/')file=path.join(root,'index.html');
+  if(u.pathname==='/chicken-deals')file=path.join(root,'index.html');
   if(!path.extname(u.pathname)&&!fs.existsSync(file))file=path.join(root,'index.html');
   if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
   if(!fs.existsSync(file))return send(res,404,{});

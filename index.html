@@ -631,6 +631,8 @@
   .chicken-tracks{position:absolute;inset:0;opacity:.22;pointer-events:none;z-index:0;}
   .ptrack{position:absolute;width:26px;height:22px;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -10 28 20'%3E%3Cpath d='M0 0L11 0M0 0L8 -7M0 0L8 7M0 0L-7 0' stroke='%23C26A1E' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");}
   @media(max-width:640px){ .deal-card{width:146px;height:214px;} .dc-img{height:116px;} .deal-hen{width:140px;} .deal-title{font-size:34px;} .deal-eyebrow{font-size:22px;} .deal-filters{display:none;} }
+ .deal-toolbar{position:relative;z-index:70;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:14px 16px 0}.deal-toolbar .deal-cart{position:static}.deal-toolbar .dealer-store-toggle{padding:5px 10px;background:#fff;border:1px solid var(--border);border-radius:28px}.deal-toolbar+.deal-head{padding-top:18px}
+ .dealer-store-toggle{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dealer-store-toggle a[aria-current="page"]{border-bottom:2px solid currentColor}
 </style>
 </head>
 <body>
@@ -643,7 +645,7 @@
   <a href="/" class="site-logo">K <em>Co</em> Store</a>
   <nav class="header-nav">
     <a href="https://karikounkel.com" class="nav-link">← Kari's Site</a>
-    <a href="/things-worth-keeping" class="nav-link keeping-nav">Things Worth Keeping</a>
+    <div class="dealer-store-toggle" aria-label="Store view"><a href="/" class="nav-link keeping-nav">Things Worth Keeping</a><a href="/chicken-deals" class="nav-link keeping-nav" aria-current="page">Chicken Dealing</a></div>
     <a href="/admin.html" class="nav-link">Admin</a>
     <a href="https://cal.com/kkounkel/quick-clarity" class="nav-cta" target="_blank">Book a Call</a>
     <button class="nav-cart" onclick="openCart()" aria-label="Cart">🛒<span class="cart-badge" id="cart-count">0</span></button>
@@ -976,7 +978,7 @@ init();
     <span class="ptrack" style="top:86%;left:41%;transform:rotate(2deg)"></span>
     <span class="ptrack" style="top:88%;left:45%;transform:rotate(0deg)"></span>
   </div>
-  <button class="deal-cart" onclick="openCart()">🛒 Cart</button>
+  <div class="deal-toolbar"><nav class="dealer-store-toggle" aria-label="Store view"><a href="/" class="nav-link keeping-nav">Things Worth Keeping</a><a href="/chicken-deals" class="nav-link keeping-nav" aria-current="page">Chicken Dealing</a></nav><button class="deal-cart" onclick="openCart()">🛒 Cart</button></div>
   <div class="deal-head">
     <div class="deal-eyebrow">fresh from the coop</div>
     <div class="deal-title">The Latest Offerings</div>
