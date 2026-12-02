@@ -2,7 +2,7 @@
 import json,re,urllib.request,uuid,subprocess,sys
 from pathlib import Path
 root=Path(__file__).resolve().parent.parent
-html=(root/'index.html').read_text()
+html=(root/'chicken-deals.html').read_text()
 base=re.search(r"const SUPABASE_URL = '([^']+)'",html)[1]
 key=re.search(r"const SUPABASE_KEY = '([^']+)'",html)[1]
 def read(table):

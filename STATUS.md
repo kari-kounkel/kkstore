@@ -2,7 +2,7 @@
 _Updated 2026-12-01 America/Chicago. Prior history retained in docs/STATUS-before-things-worth-keeping.md and the Phase One handoff._
 
 ## What this is
-Preview change requested: one main storefront using the approved Things Worth Keeping design, with a two-way Chicken Dealing toggle. Work is isolated on `codex/unified-storefront`; production approval is still required for this layout change.
+Published change requested: one main storefront using the approved Things Worth Keeping design, with a two-way Chicken Dealing toggle. Source branch is `codex/unified-storefront`; Kari explicitly approved immediate production publication.
 
 Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a curated editorial collection. Static HTML/Vercel, existing Supabase products/categories and product-images bucket, existing Stripe checkout and POS. Preserve the approved Daily Marble look, collections and navigation.
 
@@ -37,14 +37,14 @@ Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a
 - Do not run the original full keeping-schema.sql on production; additive schema and the separately approved scoped policies are already applied.
 
 ## Where it stopped
-Unified-storefront preview is running on the existing Cloud port 3000. Review before production deployment; current production remains the affiliate-save-fix release 489c69b. Mobile/desktop, two-way navigation, catalog gates, sharing and admin regression checks passed.
+Kari explicitly instructed immediate publication. Unified storefront release 27eedb0 is live on the existing Vercel project (deployment dpl_8X2DARV35Xu1thbZ93zVm12Lfvp1). Live browser checks confirmed the unified default (45 products), two-way dealer toggle and /shop, /store, /things-worth-keeping aliases. The old physical index took precedence over the first rewrite-only deployment; corrected by moving the existing dealer page intact to chicken-deals.html and serving the unified design as index.html. Existing purchase permalinks still resolve to the dealer/checkout page. Mobile/desktop, two-way navigation, catalog gates, sharing and admin regression checks passed.
 
 Production admin update READY at `dpl_CQiCa3mXLuf4aVUMtvJCu5cG3m58`, source `ece85081dd7262e571bbb7d04d76b09705d3f29b`. Storefront release and sticker remain live.
 
 Kari's sign-in returned invalid_credentials (HTTP 400), despite confirmed account, valid API key, password present, correct role and enabled email provider. She requested a reset and added https://karikounkel.shop/admin.html to Supabase's allowed Redirect URLs, preserving existing settings. Recovery code tested and deployed; one requested Auth recovery email returned HTTP 200 for kari@caresmn.com. Kari subsequently confirmed she is logged in; production auth records verify successful sign-in at 2026-12-01 05:31:46 UTC (2026-11-30 23:31:46 America/Chicago), with store_admin=true. Login is verified. Real private save/upload remains to be confirmed; do not claim all independent management actions have been exercised yet.
 
 ## Next steps
-0. Kari reviews the unified-storefront preview. Only deploy this design/routing change after her approval. Preserve existing author website and all POS/checkout routes.
+0. Unified storefront publication explicitly approved by Kari. Preserve existing author website and all POS/checkout routes; production default and dealer toggle verified.
 1. Sign-in is complete and verified. Kari only needs the K Co Store Admin tab now; setup/preview tabs can be closed.
 2. Verify a real private recommendation save and authenticated image upload; then finish remaining independent operational checks. Local mocks/role simulation are not a substitute for her real session.
 3. Obtain approved cover/authentic photo for My Brain Is Mustard, verify stock/fulfillment. Four digital books lack catalog download URLs: verify real buyer delivery before promotion.
