@@ -20,6 +20,7 @@ with sync_playwright() as pw:
  assert page.locator('[data-outbound]').get_attribute('href')
  page.goto('http://localhost:3000/');page.locator('.store-toggle').get_by_role('link',name='Chicken Dealing',exact=True).click()
  expect(page.locator('#cart-count')).to_be_attached();expect(page.locator('#deal-front .dealer-store-toggle a[aria-current="page"]')).to_have_text('Chicken Dealing')
+ expect(page.get_by_role('link',name='see the whole shop →')).to_have_attribute('href','/')
  page.wait_for_function('products.length > 0')
  page.evaluate("addToCart(products.find(p=>p.status==='live' && p.price!=null).id)")
  expect(page.locator('#cart-overlay')).to_have_class('cart-overlay open');expect(page.locator('#cart-checkout')).to_be_enabled()
