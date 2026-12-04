@@ -1,5 +1,5 @@
 # kkstore — STATUS
-_Updated 2026-12-01 America/Chicago. Prior history retained in docs/STATUS-before-things-worth-keeping.md and the Phase One handoff._
+_Updated 2026-12-04 America/Chicago. Prior history retained in docs/STATUS-before-things-worth-keeping.md and the Phase One handoff._
 
 ## What this is
 Published change requested: one main storefront using the approved Things Worth Keeping design, with a two-way Chicken Dealing toggle. Source branch is `codex/unified-storefront`; Kari explicitly approved immediate production publication.
@@ -14,6 +14,7 @@ Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a
 - Management: https://karikounkel.shop/admin.html ; editorial page: https://karikounkel.shop/things-worth-keeping .
 
 ## Built so far
+- Added eleven more identified Amazon PRIVATE drafts from connected purchase/review emails: ESV New Testament Scripture Journal set (Ruth Chou Simons), four clothing picks, Burt’s Bees towelettes, MIYADIVA mirror, Cashmere Mist EDT set, e.l.f. CC Cream, ladybug party supplies and Advent wreath. Reused only complete excerpts of Kari’s own review wording; notes empty when no endorsement supplied. All hidden/unpublished/unverified, without images or prices. Clean product URLs are reference links, not verified affiliate links. See docs/AMAZON-DISCOVERED-DRAFTS-2026-12-04.md.
 - Canva connected; book-image recovery inventory created in docs/BOOK-IMAGE-RECOVERY-PLAN.md and docs/book-cover-candidates.csv. Located multiple authentic cover candidates, including My Brain Is Mustard. Kari confirmed the $20 edition is PAPERBACK. Distinguish full-cover/front/hardcover/manuscript/advertisement files; no Canva designs or live images changed. Original-quality export is not exposed by current Canva tools; computer Downloads/screenshots remain unsearched.
 - Unified storefront preview: root, /shop, /store and legacy collection landing use the approved design. Shows existing live originals alongside validated published Amazon recommendations. Unpublished editorial notes/links stay out of the unified API. New original-product details reuse the same design and route purchases to existing transactional pages. Chicken-dealing view and cart preserved at /chicken-deals, with accessible return toggle inside its full-screen panel. No database, admin, Stripe or POS changes. Existing author-site .com routes have not been changed.
 - Fixed Amazon recommendation publication rejection: database counted `dib_tag` as a second affiliate tag. Applied `fix_amazon_affiliate_query_tag_count`, retaining all other gates. Transactional validation accepted the Screwtape URL shape and rejected duplicate tags/unauthorized images; no catalog test rows retained. Admin now hides checkout fields for Amazon entries and keeps actionable save errors visible. Real Kari retry remains to be confirmed.
@@ -47,6 +48,7 @@ Production admin update READY at `dpl_CQiCa3mXLuf4aVUMtvJCu5cG3m58`, source `ece
 Kari's sign-in returned invalid_credentials (HTTP 400), despite confirmed account, valid API key, password present, correct role and enabled email provider. She requested a reset and added https://karikounkel.shop/admin.html to Supabase's allowed Redirect URLs, preserving existing settings. Recovery code tested and deployed; one requested Auth recovery email returned HTTP 200 for kari@caresmn.com. Kari subsequently confirmed she is logged in; production auth records verify successful sign-in at 2026-12-01 05:31:46 UTC (2026-11-30 23:31:46 America/Chicago), with store_admin=true. Login is verified. Real private save/upload remains to be confirmed; do not claim all independent management actions have been exercised yet.
 
 ## Next steps
+- Review eleven discovered Amazon drafts in existing admin: confirm Bible artwork/edition, perfume variant and recommendations; obtain authorized photos and genuine SiteStripe links before publishing. Do not convert category-only emails into guessed items.
 - Finish My Brain Is Mustard paperback artwork verification/export and its missing image first; retain existing active-book images while checking editions. See the new recovery plan for matched source IDs and held/unresolved titles.
 0. Unified storefront publication explicitly approved by Kari. Preserve existing author website and all POS/checkout routes; production default and dealer toggle verified.
 1. Sign-in is complete and verified. Kari only needs the K Co Store Admin tab now; setup/preview tabs can be closed.
