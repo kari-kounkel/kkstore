@@ -9,7 +9,7 @@ The official Allegra K terms explicitly reserve commercial reuse of website imag
 
 Official brand contact: cs@allegra-k.com, listed on the official brand site and contact page. Affiliate program also offers creative resources, but Kari's enrollment/rights through that separate program are not established, and no new program was joined.
 
-## Prepared request — NOT SENT
+## Approved request — SENT
 To: cs@allegra-k.com
 Subject: Approved product photos for Allegra K dress recommendation
 
@@ -24,7 +24,7 @@ If this listing contains different colors or versions, please identify which pho
 Thank you,
 Kari Kounkel
 
-No message has been sent. Explicit authorization to email this recipient is required before sending; retrieving images alone did not authorize external correspondence.
+Kari explicitly approved sending this request. Sent from kari@karikounkel.com to cs@allegra-k.com through the connected Gmail account; Gmail confirmed SENT. Thread/message ID: 1a24eab242b9b3f3. No attachments, paid commitments, new account enrollment or additional recipients. Await written permission and approved assets before setting image_authorized or publishing.
 
 ## Affiliate link received
-Kari supplied the exact dress's SiteStripe link and emphatically confirmed her recommendation. Validated ASIN B0C6D9SDC2 and exactly one tag=karikounkel06-20; saved the supplied link parameters with affiliate_verified=true. Combined her new wording with the existing complete excerpt of her own review: “I love, love, love, love this dress! It feels elegant, looks professional, and fits perfectly.” The draft remains hidden/unpublished because an authorized photograph is still missing. Permission request has NOT been sent; Kari has not yet approved external email. Requested white-background treatment remains pending an authorized source image.
+Kari supplied the exact dress's SiteStripe link and emphatically confirmed her recommendation. Validated ASIN B0C6D9SDC2 and exactly one tag=karikounkel06-20; saved the supplied link parameters with affiliate_verified=true. Combined her new wording with the existing complete excerpt of her own review: “I love, love, love, love this dress! It feels elegant, looks professional, and fits perfectly.” The draft remains hidden/unpublished because an authorized photograph is still missing. Permission request was subsequently explicitly approved and sent; see the sent-request section above. Requested white-background treatment remains pending an authorized source image.
