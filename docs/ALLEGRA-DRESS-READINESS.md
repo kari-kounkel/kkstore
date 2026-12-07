@@ -25,3 +25,6 @@ Thank you,
 Kari Kounkel
 
 No message has been sent. Explicit authorization to email this recipient is required before sending; retrieving images alone did not authorize external correspondence.
+
+## Affiliate link received
+Kari supplied the exact dress's SiteStripe link and emphatically confirmed her recommendation. Validated ASIN B0C6D9SDC2 and exactly one tag=karikounkel06-20; saved the supplied link parameters with affiliate_verified=true. Combined her new wording with the existing complete excerpt of her own review: “I love, love, love, love this dress! It feels elegant, looks professional, and fits perfectly.” The draft remains hidden/unpublished because an authorized photograph is still missing. Permission request has NOT been sent; Kari has not yet approved external email. Requested white-background treatment remains pending an authorized source image.
