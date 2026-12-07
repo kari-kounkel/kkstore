@@ -1,5 +1,5 @@
 # kkstore — STATUS
-_Updated 2026-12-04 America/Chicago. Prior history retained in docs/STATUS-before-things-worth-keeping.md and the Phase One handoff._
+_Updated 2026-12-06 America/Chicago. Prior history retained in docs/STATUS-before-things-worth-keeping.md and the Phase One handoff._
 
 ## What this is
 Published change requested: one main storefront using the approved Things Worth Keeping design, with a two-way Chicken Dealing toggle. Source branch is `codex/unified-storefront`; Kari explicitly approved immediate production publication.
@@ -14,6 +14,7 @@ Kari's existing karikounkel.shop commercial catalog plus Things Worth Keeping, a
 - Management: https://karikounkel.shop/admin.html ; editorial page: https://karikounkel.shop/things-worth-keeping .
 
 ## Built so far
+- ESV New Testament recommendation: retrieved official Crossway promotional media pack, deployed two authentic publisher photos, verified live HTTP 200 and attached both to existing private draft with documented image authorization. Manually tagged destination saved using karikounkel06-20 but NOT account-verified; affiliate_verified=false and unpublished. Amazon rejected Cloud Browser session/client before SiteStripe. See docs/ESV-RECOMMENDATION-READINESS.md for exact remaining blocker/provenance.
 - Added eleven more identified Amazon PRIVATE drafts from connected purchase/review emails: ESV New Testament Scripture Journal set (Ruth Chou Simons), four clothing picks, Burt’s Bees towelettes, MIYADIVA mirror, Cashmere Mist EDT set, e.l.f. CC Cream, ladybug party supplies and Advent wreath. Reused only complete excerpts of Kari’s own review wording; notes empty when no endorsement supplied. All hidden/unpublished/unverified, without images or prices. Clean product URLs are reference links, not verified affiliate links. See docs/AMAZON-DISCOVERED-DRAFTS-2026-12-04.md.
 - Canva connected; book-image recovery inventory created in docs/BOOK-IMAGE-RECOVERY-PLAN.md and docs/book-cover-candidates.csv. Located multiple authentic cover candidates, including My Brain Is Mustard. Kari confirmed the $20 edition is PAPERBACK. Distinguish full-cover/front/hardcover/manuscript/advertisement files; no Canva designs or live images changed. Original-quality export is not exposed by current Canva tools; computer Downloads/screenshots remain unsearched.
 - Unified storefront preview: root, /shop, /store and legacy collection landing use the approved design. Shows existing live originals alongside validated published Amazon recommendations. Unpublished editorial notes/links stay out of the unified API. New original-product details reuse the same design and route purchases to existing transactional pages. Chicken-dealing view and cart preserved at /chicken-deals, with accessible return toggle inside its full-screen panel. No database, admin, Stripe or POS changes. Existing author-site .com routes have not been changed.
