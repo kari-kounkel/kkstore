@@ -10,8 +10,13 @@ Existing draft: amazon-esv-new-testament-journal-set. Manage at https://karikoun
 - Attached both to the existing private catalog draft, set image_authorized=true based on publisher promotional guidance. First image shows the boxed set and journals; second shows the individual volume covers. No Amazon images downloaded. No synthetic product imagery or white-background alteration made.
 - Saved a manually prepared tagged destination using the known product ASIN and Kari's established Associate ID: https://www.amazon.com/dp/1433581655?tag=karikounkel06-20 . This is NOT a SiteStripe-generated or account-verified link. affiliate_verified remains false.
 
-## Remaining blocker
+## Previous blocker — now resolved
 Amazon rejected this cloud browser at https://www.amazon.com/error/500 with: “We do not support your session or client.” No sign-in or SiteStripe was reached. Browser issue reported; no repeated retries, alternate Amazon routes, credential collection, session workaround or fabricated account verification. The verified-account generation requirement therefore remains unmet. A genuine SiteStripe/account-generated link must be obtained through supported authorized account access or supplied by Kari before checking affiliate_verified and publishing.
 
-## State
-The existing row remains status=hidden, twk_published=false, affiliate_verified=false. No price/availability displayed. Her existing recommendation was preserved. No checkout, admin permissions or POS changes. Media asset deployment: 1168381, Vercel dpl_BUVwnsKrppQYijUPRtPRZ6LMLUwg.
+## Previous state
+At the image-acquisition checkpoint, the existing row remained status=hidden, twk_published=false, affiliate_verified=false. No price/availability displayed. Her existing recommendation was preserved. No checkout, admin permissions or POS changes. Media asset deployment: 1168381, Vercel dpl_BUVwnsKrppQYijUPRtPRZ6LMLUwg.
+
+## Published recommendation
+Kari supplied the full SiteStripe link in chat. Validated HTTPS Amazon host, product ASIN 1433581655, and exactly one tag=karikounkel06-20. Removed only Markdown escaping from the link text; preserved supplied query parameters and linkId. Replaced the manually prepared link, set affiliate_verified=true based on the supplied account-generated link, and published the existing recommendation (status=live, twk_published=true). Existing personal wording and publisher images preserved. No price/availability added.
+
+Live destination: https://karikounkel.shop/things-worth-keeping/amazon-esv-new-testament-journal-set . HTTP 200, public catalog inclusion, correct affiliate tag, disclosure, sponsored-link attributes and social image verified. This verifies the saved link and storefront behavior, not a commission payment or an Amazon checkout.
